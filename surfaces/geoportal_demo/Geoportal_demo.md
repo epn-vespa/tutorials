@@ -12,7 +12,7 @@
 
 The VESPA geoportal is a web-based discovery and visualization environment for planetary data. It is intended to find observations, measurements, or catalogues entries georeferenced on a planetary surface.
 
-Its functionalities are therefore similar to GIS (Geographic Information System) commonly used in planetary science, such as JMars. Unlike traditional GIS, it relies entirely only VO standards and protocols, and is interfaced with EPN-TAP data services. Because the Geoportal relies on a local metadata database harvested from EPN-TAP services, spatial searches usually remain interactive even when many services are involved.
+Its functionalities are therefore similar to GIS (Geographic Information System) commonly used in planetary science, such as JMars. Unlike traditional GIS, it relies entirely on VO standards and protocols, and is interfaced with EPN-TAP data services. Because the Geoportal relies on a local metadata database harvested from EPN-TAP services, spatial searches usually remain interactive even when many services are involved.
 
 ## Preliminaries - Setting up VO tools
 
@@ -60,7 +60,7 @@ Open the table area below the display if you've minimized it. In the result tabl
 
    This leaves 200 results in the example
 
-Click on the MOC buttan at the left of the table to display selected crater MOC
+Click on the MOC button at the left of the table to display selected crater MOC
 
 Click Download VOTable (the big black arrow in the table header) to save it on your disk
 
@@ -98,7 +98,9 @@ You can also display a small area around the feature of interest, which helps vi
 
 - Click on craters in the plot (or select a table row) => a small map of the area will display in a pop-up window
 
-(alternatively, you can send the table via SAMP to Aladin Desktop, and load a HiPS of the planet. Double-clicking on the table will  plot crater centres. When clicking a feature in any window/table, all other displays will remain synchronized).
+
+> Alternatively, you can send the table via SAMP to Aladin Desktop, and load a HiPS of the planet. Double-clicking on the table will  plot crater centres. When clicking a feature in any window/table, all other displays will remain synchronized.
+
 
 <img title="TOPCAT Mars" src="img/TOPCAT_cutout.png" alt="TOPCAT_cutout.png"  width="600" data-align="center">
 
@@ -136,7 +138,7 @@ We're now working with morphological units on Mercury.
 
 We are interested in pyroclastic deposits on Mercury, and work from the analysis of MESSENGER images by Leon-Dasi et al 2023 (10.3390/rs15184560). Contours are shared on Zenodo as supplementary material to this paper, in shapefile format. We will focus on a particular deposit. 
 
-Use the file Shapefile\_vent\_327\_deposit.shp, a deposit straddling a small crater
+Use the file Shapefile\_vent\_327\_deposit.shp, a deposit straddling a small crater.
 
 - Drop it on the AladinLite display of the geoportal page. Select order = 12 & mode = union in the popup window
 
