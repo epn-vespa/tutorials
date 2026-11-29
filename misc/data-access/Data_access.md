@@ -18,14 +18,15 @@ We're showing how to search for data in EPN-TAP data services from various envir
 
 ### Change log
 
-| Version | Author   | Notes     |
+| Version | Author   | Date     |
 | ------- | -------- | --------- |
 | 1.0     | S. Erard | 25/9/2026 |
-|         |          |           |
+| 1.1     | S. Erard | 29/11/2026 |
+
 
 ### Requirements and dependencies
 
-This tutorial refers to several standard concepts of the Virtual Observatory. A glossary is available [here](https://ivoa.net/astronomers/vo_glossary/).
+This tutorial refers to several standard concepts of the Virtual Observatory. A glossary is available [here](https://github.com/epn-vespa/tutorials/blob/master/misc/glossary.md).
 
 Download the latest versions of VO tools: 
 
@@ -45,7 +46,7 @@ Download the latest versions of VO tools:
 
 ### Keywords
 
-Spectra;
+Spectra
 VO Tools
 
 ## Introduction
@@ -60,7 +61,7 @@ Most Solar System data are shared in the VO as data services compliant with the 
 
 - **python libraries** allow flexible access to the data and the construction of complex workflows.
 
-All these environments access the same EPN-TAP services (Fig 1). They differ mainly in the way queries are submitted, data are displayed, and further processing is performed. We're showing here how to send similar queries from various environments, and plot the results. We search for spectra of asteroid 4 Vesta as a simple example because several spectral services provide data for this target.
+All these environments access the same EPN-TAP services (Fig 1). They differ mainly in the way queries are submitted, data are displayed, and further processing is performed. We're showing here how to send similar queries from various environments, and plot the results. We search for spectra of asteroid 4 Vesta as a simple example because several spectral services provide data for this target (except Aladin which focuses on images).
 
 <img title="Data access" src="img/VESPA_data_arch.png" alt="VESPA_data_arch.png" width="600">
 
@@ -108,7 +109,7 @@ The list of services is then updated and reordered:
 *Figure 2. VESPA portal: query form and service list.*
 
 
-Select one service in green (M4ast or spectro_asteroids) to open the results from this service. In most cases, thumbnails are displayed when hovering the mouse over the table. With VO tools open, select All metadata / send table or select All data / send spectra to pass the data to tools which can handle it.
+Select one service in green (m4ast or spectro_asteroids) to open the results from this service. In most cases, thumbnails are displayed when hovering the mouse over the table. With VO tools open, select All metadata / send table or select All data / send spectra to pass the data to tools which can handle it.
 
 > Alternative: in the global result page, click the SAMP button on the row `EPN-TAP compilation results`, this will send a table of all results to open tools.
 
@@ -128,11 +129,14 @@ In the ADQL text field, type (Fig 3):
 
 ``SELECT TOP 100 * from spectro_asteroids.epn_core where target_name = 'Vesta'``
 
-Click Run query (see Figure)
+and click the "Run query" button
 
 You've just selected the main data server in Paris and sent a query to one of its tables — congrats!
 
 > Alternative: select one of the *.epn_core items in the list (= data tables) and play with the Examples button at the bottom.
+
+> Note: standard ADQL queries limit the number of results with TOP, to preserve the servers. Check that this does not hide results of interest.
+
 
 <img title="TOPCAT query panel" src="../../surfaces/asteroid_spect/img/TOPCAT_query.png" alt="TOPCAT_query.png" width="600">
 
@@ -166,9 +170,9 @@ In the main panel, Click VO / EPN-TAP Query
 
 - If the service of interest is not in the list you can add it (provide server url + table name)
 
-- Send a TAP query to the service of interest (here with service M4ast):
+- Send a TAP query to the service of interest (here with service M4ast —&nbsp;#tablename# is CASSIS placeholder):
 
-`SELECT TOP 100 * FROM #tablename# WHERE target_name LIKE 'Vesta' AND dataproduct_type LIKE '%sp%' and granule_gid = 'formatted'`
+`SELECT TOP 100 * FROM #tablename# WHERE target_name LIKE '%Vesta' AND dataproduct_type LIKE '%sp%' and granule_gid = 'formatted'`
 
 - Select spectra of interest and click Display all (Fig 5)
 
@@ -202,7 +206,7 @@ Click the ObsCore icon in the main page
 
 `SELECT TOP 100 * from m4ast.epn_core where target_name = 'Vesta' and granule_gid = 'formatted'`
 
-The table for the selected results will pop up in the right side dialogue (Fig. 6)
+The table for the selected results will pop up in the right side dialogue (Fig 6)
 
 Click Display all to plot all spectra at once in a single window.
 
@@ -223,13 +227,13 @@ In contrast with the other tools, Aladin is mostly a celestial image / map envir
 
 EPN-TAP services can be queried from the data tree on the left side. 
 
-- Collection / Solar System / target_name contains planetary HiPS (multiresolution maps) - pick the Mars MOLA shaded relief
+- Collection / Solar System / [target name] contains planetary HiPS (multiresolution maps) - pick the Mars MOLA shaded relief
 
 - Collection / Solar System / Tabular data lists the individual data services
 
 - Click the icon of the mars_craters service to open a pop-up window
 
-- Click `Load` in the pop-up window to open a TAP query dialogue and type (Fig. 7):
+- Click `Load` in the pop-up window to open a TAP query dialogue and type (Fig 7):
 
 `SELECT TOP 100 * from mars_craters.epn_core where diameter > 100`
 
@@ -250,7 +254,7 @@ Select PADC planeto (http://voparis-tap-planeto.obspm.fr/tap) as a server, eithe
 
 - Select the spectro_asteroids service from the list of services available on this server
 
-Type your query, either with the graphic query builder (Select What / Where / Position) or by typing it in the Plain Text Query panel at the bottom (Fig. 8)
+Type your query, either with the graphic query builder (Select What / Where / Position) or by typing it in the Plain Text Query panel at the bottom (Fig 8)
 
 - Click Submit — this will display the result table with all columns
 
@@ -277,23 +281,27 @@ import pyvo
 
 service = pyvo.dal.TAPService("http://voparis-tap-planeto.obspm.fr/tap")
 
-query = """
-SELECT TOP 100 *
-FROM m4ast.epn_core
-WHERE target_name = 'Vesta' AND granule_gid = 'formatted'
-"""
+query = ("SELECT TOP 100 * "
+         "FROM spectro_asteroids.epn_core "
+         "WHERE target_name = 'Vesta'")
 
 table = service.search(query).to_table()   # an Astropy table
 print(len(table), "spectra found")
 ```
 
+
+<!-- query = ("SELECT TOP 100 * "
+         "FROM m4ast.epn_core "
+         "WHERE target_name = 'Vesta' AND granule_gid = 'formatted'") -->
+
+
 * **Look at the results**
 
 ```python
-table["granule_uid", "time_min", "target_name"][:5]
+print(table["granule_uid", "time_min", "target_name", "access_format"][:5])
 ```
 
-This shows the first five rows, with a few useful columns. Use `table.colnames` to list all columns.
+This shows the first five rows, with a few useful columns. The spectra are available in VOTable format. Use `table.colnames` to list all columns.
 
 * **Download a spectrum**
 
@@ -305,18 +313,30 @@ url = table["access_url"][0]
 urlretrieve(url, url.split("/")[-1])
 ```
 
+This downloads the file itself.
+
 * **Read and plot it**
 
-Check `access_format` first: the file format depends on the service. For a table-like file (VOTable, FITS table…), Astropy can read it directly:
+Check `access_format` first: the file format depends on the service. Table-like files (VOTable, FITS table…) are read directly by Astropy:
 
 ```python
 import matplotlib.pyplot as plt
 from astropy.table import Table
 
-spectrum = Table.read(url)
-print(spectrum.colnames)                  # column names depend on the service
+spectrum = Table.read(url)                # read it in memory
+print(spectrum.colnames)                  # column names depend on the service and are not standardized
 
-plt.plot(spectrum[spectrum.colnames[0]], spectrum[spectrum.colnames[1]])
+
+x_name, y_name = spectrum.colnames[0], spectrum.colnames[1]  # assume this file structure
+
+def label(col):
+    return f"{col.name} ({col.unit})" if col.unit is not None else col.name
+ # make it work even if no unit provided
+
+fig, ax = plt.subplots()
+ax.plot(spectrum[x_name], spectrum[y_name])
+ax.set_xlabel(label(spectrum[x_name])) 
+ax.set_ylabel(label(spectrum[y_name]))
 plt.show()
 ```
 
@@ -325,11 +345,11 @@ plt.show()
 
 You have seen how to query VESPA data services from the most common VO clients, and display simple data products.
 
-Associated data products may be available under datalink_url, see [here](https://github.com/epn-vespa/tutorials/blob/master/misc/datalink/DataLink.md) how to access them.
+Associated data products may be available under the optional parameter datalink_url, see [the glossary](https://github.com/epn-vespa/tutorials/blob/master/misc/glossary.md) how to access them.
 
 Data analysis is possible in VO tools and of course in python. Jupyter notebooks can mix python (for VO access) and other languages (for existing algorithms or even data readers).
 
-VO tools may require special setup to adapt to Solar System data standards, see [here](https://github.com/epn-vespa/tutorials/blob/master/misc/setting_up_tools/setting_up_tools.md)
+VO tools may require special setup to adapt to Solar System data standards, see [this page](https://github.com/epn-vespa/tutorials/blob/master/misc/setting_up_tools/setting_up_tools.md)
 
 
 
