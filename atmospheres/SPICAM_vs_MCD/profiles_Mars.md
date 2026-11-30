@@ -1,22 +1,29 @@
-## Comparing vertical profiles in the atmosphere of Mars
+# Comparing vertical profiles in the atmosphere of Mars
 
 [Use case](#use-case)    
 [Introduction](#introduction)  
 [To go further](#to-go-further)  
 
-## Change log
+### Change log
 
 | Version | Author   | Notes               |
 | ------- |:--------:| -------------------:|
 | 1.1     | S. Erard | 4/10/2018           |
 | 1.2     | S. Erard | 10/10/2026 - formal |
 
-## Keywords
+### Keywords
 
 Atmospheres 
 Observations
 Simulations
 Datalink
+
+### Requirements and dependencies
+
+Download the latest versions of TOPCAT: 
+
+* TOPCAT: [https://www.star.bristol.ac.uk/mbt/topcat/](https://www.star.bristol.ac.uk/mbt/topcat/)
+
 
 ## Use case
 
@@ -30,7 +37,7 @@ The workflow is described in successive steps.
 
 ### 1- Go to the VESPA portal
 
-Go to the [VESPA portal](http://vespa.obspm.fr) and ask for the data of interest (Fig.1).
+Go to the [VESPA portal](https://vespa.obspm.fr) and ask for the data of interest (Fig.1).
 
 * Search for target = Mars, dataproduct_type = profile
 
@@ -103,5 +110,5 @@ You can similarly load other Martian year scenarios and check if they fit better
 ## To go further
 
 * In TOPCAT you can try other temperature profiles from the same SPICAM file (retrieved assuming other T at the top of the atmosphere)
-* Other services propose measured profiles (NOMAD) or simulations (GEM_Mars) which can be intercompared - but no DataLink is currently installed.
+* Other services propose measured profiles (NOMAD) or simulations (GEM_Mars) which can be intercompared - but no DataLink is installed at the time of writing.
 * Other EPN-TAP data services include a datalink_url parameter that either links files or calls computing services. You may experiment with them (e.g., hst_planeto)

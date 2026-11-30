@@ -89,7 +89,7 @@ The spectro\_asteroids service is a large collection of small body spectra from 
 The easiest way to perform this is to use TOPCAT:
 
 * From TOPCAT, send the above query to the MPC service (or do it in the VESPA portal, then SAMP the result table to TOPCAT)
-* In TOPCAT, grab the whole table from spectro\_asteroids - check that you're not limited in number of answers ("Max Rows" field):
+* In TOPCAT, grab the whole table from spectro\_asteroids - we're not using TOP in query here, but also check that you're not limited in number of answers by the client ("Max Rows" field):
 
 ``
 SELECT * FROM spectro_asteroids.epn_core WHERE ("target_class" LIKE '%asteroid%')
@@ -187,7 +187,7 @@ SELECT TOP 100 *
     ON (1=ivo_hashlist_has(tc.alt_target_name, db.target_name))
 ```
 
-This syntax is supported by most EPN-TAP servers. You have to check if alt_target_name is present in the reference service and if it always provides all possible designations. There is usually one more robust way to write the query - typically you want to check the target_name from observational services with the alt_target_name from large catalogues, which are updated more often and are expected to be more complete.
+This syntax is not standard ADQL but is supported by most EPN-TAP servers (DaCHS). You have to check if alt\_target\_name is present in the reference service and if it always provides all possible designations. There is usually one more robust way to write the query - typically you want to check the target_name from observational services with the alt_target_name from large catalogues, which are updated more often and are expected to be more complete.
 
 
 
@@ -242,7 +242,7 @@ As previously, any cross-match relies on the target\_name parameter when studyin
  
 
 
-<img src="img/taxonomy_scatterplot.png" width="650" style="margin-top:-10px;">
+<img src="img/taxonomy_scatterplot.png" width="650">
 
 *Fig. 6: Taxonomic types from spectro_tno in a dynamical plot from the MPC service*
 

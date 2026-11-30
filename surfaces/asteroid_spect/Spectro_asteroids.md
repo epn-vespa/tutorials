@@ -1,4 +1,4 @@
-## Planetary spectra in VO tools
+# Planetary spectra in VO tools
 
 
 
@@ -34,15 +34,14 @@ CASSIS: [https://cassis.irap.omp.eu/](https://cassis.irap.omp.eu/)
 • Basic knowledge of the VESPA portal: [https://vespa.obspm.fr](https://vespa.obspm.fr)
 
 
-### Use case
-
-Comparing observational and experimental spectra.
-
-
 ### Keywords
 
 Spectra
 VO Tools
+
+## Use case
+
+Comparing observational and experimental spectra.
 
 ## Summary
 
@@ -99,7 +98,7 @@ The reflectance spectra in the NIR range (Fig. 2) display two bands of pyroxenes
 
 Launch Splat-VO
 
-• In the main TOPCAT window, select the current table. In the main menu, select Interop / Sent table to… SPLAT
+• In the main TOPCAT window, select the current table. In the main menu, select Interop / Send table to… SPLAT
 
 The SPLAT table pane should pop up
 
@@ -119,7 +118,8 @@ Open the VESPA portal
 
 • Search the Relab service — this is a VO interface on a large spectral database of mineral samples in reflectance from Brown University.
 
-<!-- This service is currently under validation, so:
+<!-- The service is now published: 
+This service is currently under validation, so:
 
 select Custom mode under the cog wheel, then type
 

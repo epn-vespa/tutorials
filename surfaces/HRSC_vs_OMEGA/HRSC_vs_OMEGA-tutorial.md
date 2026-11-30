@@ -1,4 +1,4 @@
-## Cross-matching spatially overlapping observations from EPN-TAP services
+# Cross-matching spatially overlapping observations from EPN-TAP services
 
 [Summary](#summary)  
 [Introduction](#introduction)  
@@ -6,9 +6,6 @@
 [To go further](#to-go-further)  
 [Links](#links)  
 
-
-## Use case
-Searching for overlapping files in spatially extended datasets
 
 
 ### Change log
@@ -30,7 +27,12 @@ The tutorial assumes planetary data setup of TOPCAT & Aladin, see [setting_up_to
 Surfaces  
 Observations  
 Images  
-Image cubes  
+Image cubes 
+
+
+## Use case
+Searching for overlapping files in spatially extended datasets
+ 
 
 ## Summary
 This tutorial shows how to identify spatially overlapping files at the surface of planets from footprints provided as contours. It uses Mars-Express data from HRSC, OMEGA and SPICAM (EPN-TAP services).
@@ -130,6 +132,9 @@ SELECT *
    JOIN TAP_UPLOAD.omega_cubes AS tc
    ON 1=INTERSECTS(tb.s_region, tc.box5)
 ``` 
+
+> Note: We do not use TOP here, as the number of results is constrained by the join - and we want to retrieve all matching entries.
+
 
 * You'll now retrieve a table with 69 rows describing the images overlapping the 4 cubes (this table actually concatenates descriptions from the two services, therefore providing one to one correspondence).
 * Footprints are easily overplotted on OMEGA's ones using a polygonal form (see other tutorials)

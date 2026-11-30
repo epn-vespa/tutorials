@@ -1,4 +1,4 @@
-## Accessing EPN-TAP services from different tools
+# Accessing EPN-TAP services from different tools
 
 
 ## Summary
@@ -170,7 +170,7 @@ In the main panel, Click VO / EPN-TAP Query
 
 - If the service of interest is not in the list you can add it (provide server url + table name)
 
-- Send a TAP query to the service of interest (here with service M4ast —&nbsp;#tablename# is CASSIS placeholder):
+- Send a TAP query to the service of interest (here using the M4ast service —&nbsp; granule_gid is used to select the VOTable format, #tablename# is CASSIS placeholder):
 
 `SELECT TOP 100 * FROM #tablename# WHERE target_name LIKE '%Vesta' AND dataproduct_type LIKE '%sp%' and granule_gid = 'formatted'`
 
@@ -223,7 +223,7 @@ SPLAT-VO is particularly efficient to display many spectra with minimum manipula
 
 ### 5- Aladin
 
-In contrast with the other tools, Aladin is mostly a celestial image / map environment. It includes a generic TAP Client, handles planetary coordinates, footprints (s_region or MOC) and georeferenced data products (associated with spatial coordinates), but the current use case is not adapted (spectra of asteroids are usually provided without coordinates). To illustrate a similar situation, we will search for craters on Mars instead.
+In contrast with the other tools, Aladin is mostly a celestial image / map environment. It includes a generic TAP Client, handles planetary coordinates, footprints (s_region or MOC) and georeferenced data products (associated with spatial coordinates), but the current use case is not adapted (celestial coordinates are not relevant for spectra of asteroids in this case). To illustrate a similar situation, we will search for craters on Mars instead.
 
 EPN-TAP services can be queried from the data tree on the left side. 
 
@@ -294,6 +294,7 @@ print(len(table), "spectra found")
          "FROM m4ast.epn_core "
          "WHERE target_name = 'Vesta' AND granule_gid = 'formatted'") -->
 
+> Note: as above, standard ADQL queries limit the number of results with TOP, to preserve the servers. Check that this does not hide results of interest.
 
 * **Look at the results**
 

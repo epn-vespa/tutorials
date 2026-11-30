@@ -1,4 +1,4 @@
-## Retrieving DataLinks from a selection of granules using TOPCAT
+# Retrieving DataLinks from a selection of granules using TOPCAT
 
 
 
@@ -14,7 +14,7 @@
 
 
 
-## Change log
+### Change log
 
 | Version       | Author        | Notes  |
 | ------------- |:-------------:| -----: |
@@ -28,7 +28,7 @@ Download the latest versions of VO tools:
 
 * TOPCAT: [TOPCAT](https://www.star.bristol.ac.uk/mbt/topcat/)
 
-(older versions do not support DataLinks)
+(older versions (<4.6) do not support DataLinks)
 
 ### Keywords
 
