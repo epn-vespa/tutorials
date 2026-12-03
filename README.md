@@ -56,8 +56,8 @@ These tutorials illustrate advanced access to EPN-TAP services, advanced VO usag
 
 | Level | Tutorial                                                                                                                                                                                               | Main tools       |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
-| 🟡    | [EPN-TAP services: Using TOPCAT as a client](https://github.com/epn-vespa/tutorials/blob/master/misc/EPN-TAP-services-Using-TopCat-as-a-client/EPN-TAP_services-Using_TopCat_as_a_client.md)           | TOPCAT           |
-| 🟡    | [Using EPN-TAP as a service API via python (Encyclopedia of exoplanets)](http://exoplanet.eu/API/)                                                                                                     | Python           |
+| 🟡    | [TOPCAT as an EPN-TAP client - Titan profiles](https://github.com/epn-vespa/tutorials/blob/master/misc/Tuto_Topcat_generic/TOPCAT_client_Titan.md)           | TOPCAT           |
+| 🟡    | [Using EPN-TAP as a service API via python (from Encyclopedia of exoplanets)](http://exoplanet.eu/API/)                                                                                                     | Python           |
 | 🟡    | [Accessing metadata and data of a public EPN-TAP service from Jupyter notebook (VIRTIS-VEx)](https://github.com/epn-vespa/tutorials/blob/master/misc/Jupyter-notebook-access/VVEX_demo.ipynb)          | Python, pyvo     |
 | 🟡    | [Accessing metadata and data of a private EPN-TAP service from Jupyter notebook (VIRTIS-VEx)](https://github.com/epn-vespa/tutorials/blob/master/misc/Jupyter-notebook-access/VVEX_demo_private.ipynb) | Python, pyvo     |
 | 🔴    | [Sending an EPN-TAP query to all EPN-TAP services in python and retrieving cumulative results](https://github.com/epn-vespa/tutorials/blob/master/misc/Jupyter-notebook-access/EPN_TAP_request.ipynb)  | Python, Registry |
@@ -82,7 +82,6 @@ The following tutorials illustrate how VESPA and VO tools can be used in various
 
 ## Atmospheres
 
-* [Looking for and plotting Titan atmospheric profiles](https://github.com/epn-vespa/tutorials/blob/master/atmospheres/Atmospheric-profiles/atmospheric_profiles.md)
 * [Imaging spectroscopy: walkaround VIRTIS-Venus-Express](https://github.com/epn-vespa/tutorials/blob/master/atmospheres/EPN-TAP-services-Virtis-Venus-Express-demo/EPN-TAP-services-Virtis-Venus-Express-demo.md)
 * [Comparing vertical profiles in the atmosphere of Mars (SPICAM vs MCD)](https://github.com/epn-vespa/tutorials/blob/master/atmospheres/SPICAM_vs_MCD/profiles_Mars.md)
 * [Matisse used with VIRTIS-VEx](http://www.europlanet-vespa.eu/tutos/MATISSEforVESPAtutorial.pdf)

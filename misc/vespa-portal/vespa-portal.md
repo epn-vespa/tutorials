@@ -138,8 +138,10 @@ Clicking a service row in the global result area enters the service mode: the ma
 | thumbnail\_url         | Small image of this product     |
 | external\_url         | Detailed web page for this granule    |
 | datalink        | List of related links for this granule       |
+| datalink\_url        | Same content with a different interface <br> (to feed various clients)  |
 | s\_region          | footprint as contour: copy or send    |
 | coverage             | footprint as MOC: copy or send      |
+
 
 
 <img src="img/GalerieBASS2000.png" width="600" >

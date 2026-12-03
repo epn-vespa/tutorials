@@ -1,7 +1,5 @@
 # Planetary spectra in VO tools
 
-
-
 [Use case](#use-case)   
 [Summary](#summary)   
 [Spectra of asteroid 4 Vesta](#spectra-of-asteroid-4-vesta)   
@@ -12,14 +10,11 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[2– Display and compare spectra in SPLAT-VO](#2--display-and-compare-spectra-in-splat-vo)   
 [To go further](#to-go-further) 
 
-
 ### Change log
 
 | Version | Author   | Notes     |
 | ------- | -------- | --------- |
 | 1.0     | S. Erard | 20/9/2026 |
-
-
 
 ### Requirements and dependencies
 
@@ -32,7 +27,6 @@ SPLAT-VO: [GAVO SPLAT](https://www.g-vo.org/pmwiki/About/SPLAT)     (use 4-b
 CASSIS: [https://cassis.irap.omp.eu/](https://cassis.irap.omp.eu/)
 
 • Basic knowledge of the VESPA portal: [https://vespa.obspm.fr](https://vespa.obspm.fr)
-
 
 ### Keywords
 
@@ -69,8 +63,6 @@ Open TOPCAT.
 
 *Fig. 1: TOPCAT query panel*
 
-
-
 After a few seconds, the table should be added to the table list of the main window
 
 • Click the Display Table cells icon to open it — this is the same table you would see in the VESPA portal, except that units are not converted (time is in JD, spectral range in Hz…).
@@ -87,12 +79,9 @@ Go to the table window, select another row; it should display upon selection (wa
 
 *Fig. 2: TOPCAT activation actions / plot*
 
-
-
-Notice how spectra differ in spectral range, but also that they are not provided in the same scale — some are in flux density (reflected solar irradiance) others are in reflectance (irradiance divided by the solar flux at target distance). Some spectra at longer wavelength are provided in emissivity (irradiance divided by surface black body). This particularity of Solar System observations is reflected (!) in the measurement_type parameter of EPN-TAP. Different scales cannot be compared directly.
+Notice how spectra differ in spectral range, but also that they are not provided in the same scale — some are in flux density (reflected solar irradiance) others are in reflectance (π x radiance divided by the solar flux at target distance). Some spectra at longer wavelength are provided in emissivity (irradiance divided by surface black body). This particularity of Solar System observations is reflected (!) in the measurement_type parameter of EPN-TAP. Different scales cannot be compared directly.
 
 The reflectance spectra in the NIR range (Fig. 2) display two bands of pyroxenes at ~ 1 and 2 µm, with varying band center & width. Band parameters depend on pyroxene composition (Fe/Mg ratio) and is an important indicator of mineralogy.
-
 
 ### 2- Display spectra in SPLAT-VO
 
@@ -155,8 +144,6 @@ The VESPA portal hides the technicalities of ADQL queries behind a user-friendly
 
 The result table will be added to the Table list of TOPCAT
 
-
-
 ### 2- Display and compare spectra in SPLAT-VO
 
 In SPLAT-VO the table pane opens and lists the table sent via SAMP (this panel is actually the ObsCore query window, which can display EPNCore tables as well).
@@ -175,13 +162,11 @@ Identify the best matches visually from the SNC meteorites
 
 *Fig. 3: Reflectance spectra of SNC meteorite samples and Vesta in SPLAT-VO*
 
-
 Compute the ratio between the Vesta spectrum and the best meteoritic match (icon Add… two spectra). Try several solutions to minimize the residuals. Notice the limitations of this procedure.
 
 <img title="" src="img/Vesta_to_analogues.png" alt="Vesta_to_analogues.png" width="493">
 
 *Fig. 4: Ratio of Vesta spectrum to 2 closest SNC meteorite spectra in SPLAT-VO*
-
 
 ## To go further
 
