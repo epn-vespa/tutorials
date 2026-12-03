@@ -110,7 +110,7 @@ We can help you start or finalize you data service, and indicate higher level fu
 
 * Server error —&nbsp;you may have to restart the DaCHS server from time to time.
 
-* Messages about postgres connection —&nbsp; The server becomes unresponsive when there is little space left on the disk —&nbsp;typically because of accumulating log files. This is particularly sensitive when the service is installed on a Docker or a Virtual Machine. In DaCHS, the log files are located in /var/gavo/Logs.
+* Messages about postgres connection —&nbsp; The server becomes unresponsive when there is little space left on the disk —&nbsp;typically because of accumulating log files. This is particularly sensitive when the service is installed on a Docker or a Virtual Machine - therefore using DaCHS on Docker is not recommended for a production service. In DaCHS, the log files are located in /var/gavo/logs.
 
 
 ## References

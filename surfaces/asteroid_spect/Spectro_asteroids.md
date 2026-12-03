@@ -79,7 +79,7 @@ Go to the table window, select another row; it should display upon selection (wa
 
 *Fig. 2: TOPCAT activation actions / plot*
 
-Notice how spectra differ in spectral range, but also that they are not provided in the same scale — some are in flux density (reflected solar irradiance) others are in reflectance (π x radiance divided by the solar flux at target distance). Some spectra at longer wavelength are provided in emissivity (irradiance divided by surface black body). This particularity of Solar System observations is reflected (!) in the measurement_type parameter of EPN-TAP. Different scales cannot be compared directly.
+Notice how spectra differ in spectral range, but also that they are not provided in the same scale — some are in flux density (reflected solar irradiance) others are in reflectance (π x radiance divided by the solar flux at target distance). Some spectra at longer wavelength are provided in emissivity (radiance divided by surface black body radiance). This particularity of Solar System observations is reflected (!) in the measurement_type parameter of EPN-TAP. Different scales cannot be compared directly.
 
 The reflectance spectra in the NIR range (Fig. 2) display two bands of pyroxenes at ~ 1 and 2 µm, with varying band center & width. Band parameters depend on pyroxene composition (Fe/Mg ratio) and is an important indicator of mineralogy.
 
