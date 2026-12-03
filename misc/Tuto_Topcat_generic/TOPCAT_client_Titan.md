@@ -77,10 +77,11 @@ This tutorial focuses on the tool: it shows TOPCAT's mechanics on one example. F
 
 ```
 SELECT TOP 100 * FROM titan_profiles.epn_core
-WHERE target_name LIKE '%Titan%'
+WHERE target_name = 'Titan'
 ```
 
-- Click Run query. The result table appears in the table list of the main window (as of writing, the service holds 6416 granules representing 3208 distinct observations in two different formats).
+- Click Run query. The result table appears in the table list of the main window (as of writing, the service holds 6416 granules representing 3208 distinct observations provided in two different formats, which differ in granule\_uid and access\_format)
+- The above query allows you to explore the service - remove `TOP 100` to retrieve all granules
 - To select one species only, add a constraint on the service-specific column, e.g. `AND species = 'HCN'` (1146 of the 6416 granules carry a species; the rest are temperature/pressure profiles)
 
 > Tip: browse the list of `*.epn_core` tables to see all available services on this server, and use the Examples button at the bottom of the panel to get started.
@@ -95,9 +96,9 @@ Click the Display Table Cells icon to open the table
 
 - This is the same table you would see in the VESPA portal, except that units are not converted: times are in Julian Date, spectral quantities in Hz — which is the raw EPN-TAP convention. The VESPA portal can convert some quantities
 - Useful columns for a first look include:
-  - `obs_id` encodes several parameters: e.g. `0N_106E_Ls34_profq_HCN` = 0° latitude, 106° East longitude, solar longitude Ls = 34, abundance profile (`profq`) of HCN
+  - `obs_id` encodes several parameters: e.g. `0N_106E_Ls34_profq_HCN` = 0° latitude, 106° East longitude, solar longitude Ls = 34, abundance profile (`profq`) of HCN. Acquisition date is also encoded for a subset of the data 
   - `species`: the chemical species of the profile (C2H2, C2H4, C2H6, C3H8, C4H2, C6H6, CH3C2H, CO2, HCN, HC3N); empty for the temperature/pressure profiles
-  - `measurement_type`: UCDs describing what is measured — `phys.pressure#phys.temperature` for T/P profiles, plus `#phys.abund` for species abundances
+  - `measurement_type`: UCDs describing what is measured — `phys.pressure`and `phys.temperature` for T/P profiles, plus `phys.abund` for species abundances (# is a separator)
   - `c1min/c1max`, `c2min/c2max`: longitude & latitude of the profile foot; `c3min/c3max`: altitude range (from 0 up to ~720 km)
   - `instrument_name` = `Composite Infrared Spectrometer#CIRS` (Cassini)
   - `access_url` + `access_format`: two formats are served — plain text files (`text/plain`) and VOTables (`application/x-votable+xml`, generated on-the-fly by a converter script)
@@ -106,7 +107,7 @@ Click the Display Table Cells icon to open the table
 
 ### Plot profile locations on Titan
 
-- The granule table contains the coordinates of each profile on Titan (body-fixed frame): select the table in the main window and open Views / Sky Plot — this will plot the foot of each profile on the surface. `c1min/c2min` are populated for all granules, with c1 always provided as Eastward longitude (the data files may follow another convention, e.g. Westward in the Vinatier et al. 2020 file headers; these values are converted upon ingestion)
+- The granule table contains the coordinates of each profile on Titan (body-fixed frame): select the table in the main window and open Views / Sky Plot — this will plot the foot of each profile on the surface. `c1min/c2min` are populated for all granules, with c1 always provided as Eastward longitude (the data files may follow another convention, e.g. Westward in the Vinatier et al. 2020 file headers; these values have been converted when building the table)
 - In Axes / Projection, unselect "Reflect longitude axis" so that Eastern longitudes are used, and uncheck Sexagesimal in Axis / Grid to match the usual convention
 
 > **Note:** Whenever the footprints are not punctual, add an Area layer in the Sky Plot window to display them (shapes from `s_region` or MOC from `coverage`).
@@ -124,23 +125,25 @@ A common requirement is to easily access data provided in files linked from the 
 
 - With the table selected in the main window, go to the menu Views / Activation Actions
 - Click and select Plot Table; set the plot type to Plane and check that Table location is set to access\_url (link to the file). The columns in the plain-text profiles are for example (depending on the type of profile): `Altitude(km)`, `Pressure(mbar)`, `q(VMR)`, `q_min(VMR)`, `q_max(VMR)`, `sigma`, `Temperature(K)`
-- Choose the quantity to visualize on this first plot: it will be maintained for all subsequent selections. By default the profile is displayed from the first two columns (pressure vs altitude). Vertical profiles are usually displayed with altitude on the Y axis instead, and you can choose your favorite quantity in X (e.g. abundance `q(VMR)`).
 - Click Invoke now… — the profile of the current row displays in the plot window
+- Choose the quantity to visualize on this first plot: it will be maintained for all subsequent selections. By default the profile is displayed from the first two columns (pressure vs altitude in this case). Exchange X/Y to get altitude on the Y axis, which is more usual to display vertical profiles. You can choose your favorite quantity in X (e.g. abundance `q(VMR)`).
+- The Form tab lets you adjust the display (e.g. Add Line, Add XYError)
 
 <img title="profiles in TOPCAT" src="img/Fig_6.png" alt="Fig_6.png" width="493">
 
  *Fig. 6: The Activation Actions window (Plot Table, Plane — altitude on Y)* 
 
-- Go back to the table window and select another row: the plot updates upon selection (wait a second if the interface does not react, or try another row). Use the vertical arrows to browse profiles quickly
-- In the plot window, the Form tab lets you adjust the display (e.g. Add Line, Add XYError); graphic options can be changed here
+- Go back to the table window and select another row: the plot updates upon selection. Use the vertical arrows to browse profiles quickly
+- Wait a second if the interface does not react, or try another row. The files are read on the fly, and the display will not update if a file can't be read
+
 
 > Note: you may want to first define subsets for each type of profile, so as to display them separately. This can be achieved by searching the table window on column values or by clicking Subsets in the icon bar (from the crossword-like icon to define several subsets in one go). Then go to the subset tab in the plot window and select subsets of interest.
 
 ### Load the data files in TOPCAT
 
-- In the Activation Actions window, check the Load Table action: selecting a row retrieves the file under `access_url` (check the `access_format` column first: the reader depends on it — VOTable, FITS table, ascii...)
+- In the Activation Actions window, check the Load Table action: selecting a row retrieves the file under `access_url` (check the `access_format` column first, and set Table format accordingly — (auto) cover both VOTable and FITS tables, other formats such as ascii or CSV must be selected)
 - Activation actions cannot mix formats: select rows of the same `access_format` first, then invoke the action - again, you can define a subset for each type
-- The lightning & film icon (Selected Action on All Rows) applies the action to the whole current subset at once — a quick way to load all profiles before sending them to another tool, e.g. to compute a regional average (the next two icons will become available to pause or stop the sequence).
+- The lightning & film icon (Selected Action on All Rows) applies the action to the whole current subset at once — a quick way to load all profiles before sending them to another tool, e.g. to compute a regional average (the next two icons will become available to pause or stop the sequence, and are helpful if you realize that the table is too long to be handled easily)
 
 See the [Datalink tutorial](https://github.com/epn-vespa/tutorials/blob/master/misc/datalink/DataLink.md) for illustrations of the method. 
 

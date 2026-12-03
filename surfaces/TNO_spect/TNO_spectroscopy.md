@@ -5,13 +5,13 @@
 [Summary](#summary)  
 [Introduction](#introduction)  
 
-[Identify targets of interest](#1--Identify-targets-of-interest)  
+[Identify targets of interest](#1--identify-targets-of-interest)  
 [Getting the spectra](#2--Getting-the-spectra)  
-[Displaying the spectra](#3--Displaying-the-spectra-in-TOPCAT)  
-[Alternative solutions](#4--Alternative-solutions)  
-[Using the dedicated spectro_tno service](#5--Using-the-dedicated-spectro_tno-service)  
+[Displaying the spectra](#3--displaying-the-spectra-in-topcat)  
+[Alternative solutions](#4--alternative-solutions)  
+[Using the dedicated spectro_tno service](#5--using-the-dedicated-spectro_tno-service)  
 
-[Conclusion](#Conclusion)  
+[Conclusion](#conclusion)  
 
 
 ## Use case
@@ -62,16 +62,17 @@ Several EPN-TAP data services provide dynamical properties of small bodies: MPC,
 
 Specialists can identify objects that belong to a dynamical class using a combination of orbital parameters provided by these services. In some cases however, such classes may be readily indicated. Here, we can identify distant objects from the MPC service by issuing a simple query: 
 
-``
+```
 SELECT * FROM mpc.epn_core WHERE "orbit_class" LIKE '%Distant object%' 
-``
+```
 
 As of writing, this returns a list of 6292 objects with names and properties, including both TNOs and Centaurs
 
 
 
 > Alternative: Use the analytic TNO definition provided e.g. by Astorb / Lowell Observatory: 
-```SELECT * FROM mpc.epn_core WHERE "semi_major_axis" >= 30.0709 
+```
+SELECT * FROM mpc.epn_core WHERE "semi_major_axis" >= 30.0709 
 This yields 5544 objects, TNOs only
 ```
 
@@ -91,9 +92,9 @@ The easiest way to perform this is to use TOPCAT:
 * From TOPCAT, send the above query to the MPC service (or do it in the VESPA portal, then SAMP the result table to TOPCAT)
 * In TOPCAT, grab the whole table from spectro\_asteroids - we're not using TOP in query here, but also check that you're not limited in number of answers by the client ("Max Rows" field):
 
-``
+```
 SELECT * FROM spectro_asteroids.epn_core WHERE ("target_class" LIKE '%asteroid%')
-``
+```
 
 In TOPCAT, from the Join menu, run a Pair match between the two tables. Use: 
 
@@ -104,7 +105,7 @@ In TOPCAT, from the Join menu, run a Pair match between the two tables. Use:
 
 This returns a list of 45 spectra of TNOs at the time of writing, see Fig. 2. Inspection of the table shows that most of these spectra were acquired on the Keck telescope (`instrument_host_name`) and published by Barkume et al 2008 (`bib_reference`). 
 
-Links to the spectra are available under `access\_url` in the table.
+Links to the spectra are available under `access_url` in the table.
 
 
 <img src="img/match_TNOs.png" width="500">
@@ -187,19 +188,19 @@ SELECT TOP 100 *
     ON (1=ivo_hashlist_has(tc.alt_target_name, db.target_name))
 ```
 
-This syntax is not standard ADQL but is supported by most EPN-TAP servers (DaCHS). You have to check if alt\_target\_name is present in the reference service and if it always provides all possible designations. There is usually one more robust way to write the query - typically you want to check the target_name from observational services with the alt_target_name from large catalogues, which are updated more often and are expected to be more complete.
+This syntax is not standard ADQL but is supported by most EPN-TAP servers (running DaCHS). You have to check if alt\_target\_name is present in the reference service and if it always provides all possible designations. There is usually one more robust way to write the query - typically you want to check the target_name from observational services with the alt_target_name from large catalogues, which are updated more often and are expected to be more complete.
 
 
 
 ### 5- Using the dedicated spectro\_tno service
 
-The spectro\_tno service provides combined vis-nIR reflectance spectra (0.35-2.45 micron) of 42 TNOs and Centaurs acquired at the VLT. The original paper (Merlin et al. 2017) was intended to provide a reference frame for future observations. The table therefore contains additional information: extra rows for average spectra of the 4 standard taxonomic classes; extra columns providing dynamical class, spectral taxonomic type, and photometric colour indices, which may be queried directly. No cross-match with MPC is needed to filter by dynamical class:
+The spectro\_tno service provides combined Vis-NIR reflectance spectra (0.35-2.45 micron) of 42 TNOs and Centaurs acquired at the VLT. The original paper (Merlin et al. 2017) was intended to provide a reference frame for future observations. The table therefore contains additional information: extra rows for average spectra of the 4 standard taxonomic classes; extra columns providing dynamical class, spectral taxonomic type, and photometric colour indices, which may be queried directly. No cross-match with MPC is needed to filter by dynamical class:
 
-``
+```
 SELECT target_name, dynamical_type, taxonomy_code, instrument_name
   FROM spectro_tno.epn_core
   WHERE dynamical_type = 'Plutino'
-``
+```
 
 #### 5.1- Displaying and comparing the spectra
 
@@ -213,9 +214,9 @@ Spectra are displayed in TOPCAT like in section 3. In addition you can use the X
 
 The average spectra can be loaded this way:
 
-``
+```
 SELECT * FROM spectro_tno.epn_core WHERE granule_gid='taxonomic_mean'
-``
+```
 
 The 4 average spectra are displayed with TOPCAT in Fig. 5 (it may be faster to send this table to SPLAT-VO for a quick plot).
 
