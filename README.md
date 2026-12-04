@@ -56,7 +56,7 @@ These tutorials illustrate advanced access to EPN-TAP services, advanced VO usag
 
 | Level | Tutorial                                                                                                                                                                                               | Main tools       |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
-| 🟡    | [Querying EPN-TAP services with ADQL](https://github.com/epn-vespa/tutorials/blob/master/misc/adql/ADQL-for-EPN-TAP.md) | ADQL, TOPCAT, python |
+| 🟡    | [Querying EPN-TAP services with ADQL](https://github.com/epn-vespa/tutorials/blob/master/misc/ADQL/ADQL-for-EPN-TAP.md) | ADQL, TOPCAT, python |
 | 🟡    | [TOPCAT as an EPN-TAP client - Titan profiles](https://github.com/epn-vespa/tutorials/blob/master/misc/Tuto_Topcat_generic/TOPCAT_client_Titan.md)           | TOPCAT           |
 | 🟡    | [Using EPN-TAP as a service API via python (from Encyclopedia of exoplanets)](http://exoplanet.eu/API/)                                                                                                     | Python           |
 | 🟡    | [Accessing metadata and data of a public EPN-TAP service from Jupyter notebook (VIRTIS-VEx)](https://github.com/epn-vespa/tutorials/blob/master/misc/Jupyter-notebook-access/VVEX_demo.ipynb)          | Python, pyvo     |
