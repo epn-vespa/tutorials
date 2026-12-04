@@ -229,6 +229,7 @@ WHERE 1=contains(MOC('2/185'), coverage)
 A practical difficulty is to handle long ascii strings - but you can remove the highest orders if needed.
 
 <img src="img/Fig_1.png" width="500">
+
 *Fig. 1: Result of a spatial query on MOC in TOPCAT*
 
 
