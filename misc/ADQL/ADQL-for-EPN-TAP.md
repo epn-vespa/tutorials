@@ -223,7 +223,8 @@ Functions on MOC provide more robust and faster results in most clients. The sam
 
 ```
 SELECT TOP 10 * FROM vvex.epn_core 
-WHERE 1=contains(MOC('2/185'), coverage)```
+WHERE 1=contains(MOC('2/185'), coverage)
+```
 
 A practical difficulty is to handle long ascii strings - but you can remove the highest orders if needed.
 
