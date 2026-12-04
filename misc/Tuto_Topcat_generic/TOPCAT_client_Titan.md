@@ -168,6 +168,8 @@ Any table loaded in TOPCAT can be dispatched to other VO tools via SAMP (Interop
 
 ## To go further
 
+
+- **ADQL query language** in the EPN-TAP context: [ADQL-for-EPN-TAP](https://github.com/epn-vespa/tutorials/blob/master/misc/ADQL-for-EPN-TAP.md)
 - **Science with profiles**: a similar workflow on Martian profiles, including model comparisons through DataLinks, is described in [profiles_Mars.md](https://github.com/epn-vespa/tutorials/blob/master/atmospheres/SPICAM_vs_MCD/profiles_Mars.md)
 - **DataLinks**: retrieving associated products and server-side service calls from TOPCAT is described in [the DataLink tutorial](https://github.com/epn-vespa/tutorials/blob/master/misc/datalink/DataLink.md)
 - **Image previews and spatial data**: activation actions also preview images (FITS/WCS options); see the [HRSC vs OMEGA tutorial](https://github.com/epn-vespa/tutorials/blob/master/surfaces/HRSC_vs_OMEGA/HRSC_vs_OMEGA-tutorial.md) for footprint work in TOPCAT and Aladin

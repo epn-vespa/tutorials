@@ -346,6 +346,8 @@ plt.show()
 
 You have seen how to query VESPA data services from the most common VO clients, and display simple data products.
 
+For details on ADQL queries in the EPN-TAP context, see [ADQL-for-EPN-TAP](https://github.com/epn-vespa/tutorials/blob/master/misc/ADQL-for-EPN-TAP.md)
+
 Associated data products may be available under the optional parameter datalink_url, see [the glossary](https://github.com/epn-vespa/tutorials/blob/master/misc/glossary.md) how to access them.
 
 Data analysis is possible in VO tools and of course in python. Jupyter notebooks can mix python (for VO access) and other languages (for existing algorithms or even data readers).
