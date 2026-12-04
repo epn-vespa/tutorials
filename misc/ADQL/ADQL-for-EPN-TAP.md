@@ -211,7 +211,7 @@ SELECT TOP 10 granule_uid FROM titan_profiles.epn_core
 WHERE ivo_hashlist_has(measurement_type, 'phys.abund') = 1
 ```
 
-This syntax is not standard ADQL but is supported by most EPN-TAP servers (those running on DaCHS).
+This syntax is not standard ADQL but is supported by most EPN-TAP servers (those running on DaCHS). 
 
 ## 8- Using footprints
 
