@@ -2,7 +2,7 @@
 
 ## Summary
 
-We're showing how to write robust queries against EPN-TAP services: build and refine an ADQL query on the `epn_core` table, and avoid the traps that silently return empty or misleading results. The first part covers what every query needs; the second part covers service discovery and the less common cases. This is not an ADQL course but a practical cheat sheet; examples use the Titan atmospheric profiles service (`titan_profiles`, Cassini/CIRS).
+This tutorial shows how to write robust queries against EPN-TAP services, avoiding empty or misleading results. The first part covers basic queries; the second part covers service discovery and less common cases. This is a practical cheat sheet rather than an ADQL course (see references below for this); examples use the Titan atmospheric profiles service (`titan_profiles`, Cassini/CIRS experiment).
 
 [Introduction](#introduction)  
 [Basic](#part-i--basic)  
@@ -18,9 +18,11 @@ We're showing how to write robust queries against EPN-TAP services: build and re
 
 ### Requirements and dependencies
 
-Any TAP client: TOPCAT (VO > TAP query), [pyvo](https://pyvo.readthedocs.io/) in python, VESPA portal in ADQL query mode, TAPHandle in a browser, or a direct HTTP request to `/tap/sync`. Examples below use the planetary science server at Paris observatory: `http://voparis-tap-planeto.obspm.fr/tap` 
+Any TAP client: TOPCAT (VO > TAP query), [pyvo](https://pyvo.readthedocs.io/) in python, VESPA portal in ADQL query mode, TAPHandle in a browser, or a direct HTTP request to `/tap/sync`. 
 
 Basic knowledge of EPN-TAP data services, see [Data_access.md](https://github.com/epn-vespa/tutorials/blob/master/misc/data-access/Data_access.md).
+
+Examples below use the planetary science server at Paris Observatory (on DaCHS): `http://voparis-tap-planeto.obspm.fr/tap` 
 
 ### Keywords
 
@@ -37,7 +39,7 @@ Retrieving and filtering granule metadata from an EPN-TAP service: select one ta
 
 EPN-TAP services expose one main table per service: `<schema>.epn_core`. 
 
-One row = one *granule*, i.e. a data element with its metadata: target, time, spectral range, instrument, access URL... The data can be either a data product linked in the table, a set of scalar values included in the table, or a parameterized call to a data service. Several rows may refer to the same observation and present, e.g., different products or different formats. 
+One row = one *granule*, i.e. a data element described by its metadata: target, acquisition time, spectral range, instrument, access URL... The data can be either a data product linked in the table, a set of scalar values included in the table, or a parameterized call to a data service. Several rows may refer to the same observation and present, e.g., different products or different formats. 
 
 ADQL queries return the metadata, including access links if any — the data products themselves are retrieved separately from `access_url` (see [TOPCAT as an EPN-TAP client](https://github.com/epn-vespa/tutorials/blob/master/misc/Tuto_Topcat_generic/TOPCAT_client_Titan.md)) and in some cases from `datalink_url` (see the [DataLink tutorial](https://github.com/epn-vespa/tutorials/blob/master/misc/datalink/DataLink.md)). 
 
@@ -59,14 +61,14 @@ SELECT COUNT(*) FROM titan_profiles.epn_core
 
 → 6416 granules in the entire table (at the time of writing). 
 
-Good practices to reduce the traffic:
+**Good practices** to reduce the traffic:
 
 - Use `COUNT(*)` first to estimate the number of matching rows before retrieving the full set
 - Use `TOP` to avoid demanding queries, especially for tests
 - Select only the columns you need, not `SELECT *`, once the first look is done
 - Add constraints progressively, checking the result at each step
 
-Beware: `TOP N` limits the number of *returned* rows. A query that returns exactly N rows is probably truncated and incomplete.
+**Beware** `TOP N` limits the number of *returned* rows. A query that returns exactly N rows is probably truncated and incomplete.
 
 ## 2- EPNCore conventions
 
@@ -78,7 +80,7 @@ Parameters in `epn_core` tables are always provided with given units and convent
 - **Body-fixed coordinates**: resolved observations of surfaces and atmospheres are usually located in body-fixed frame (`spatial_frame_type` = body) where coordinates provide the position on the target: `c1min`/`c1max` (longitude), `c2min`/`c2max` (latitude) in degrees, `c3min`/`c3max` = altitude in km (optional). Longitudes are always provided in eastward convention
 - **Sky coordinates** are identified by `spatial_frame_type` = celestial, with `c1min`/`c1max` = right ascension and `c2min`/`c2max` = declination
 - **Enumerated fields** (`dataproduct_type`, `spatial_frame_type`...) take values from controlled lists — read the [EPNCore specification](https://ivoa.net/documents/EPNTAP) before filtering on them
-- **Physical quantities** are identified in **`measurement_type`** via UCD descriptors
+- **Physical quantities** are identified by UCD descriptors in **`measurement_type`** 
 - **Multiple values** are accepted for many parameters, as lists separated by `#` (e.g. `phys.pressure#phys.temperature#phys.abund`)
 
 ## 3- Filtering
@@ -119,7 +121,7 @@ SELECT MIN(c3min), MAX(c3max) FROM titan_profiles.epn_core
 
 **NULL values:** In EPN-TAP many parameters are optional and may be NULL. Two things to know:
 
-- The correct way to check if a parameter is empty uses `IS NULL` / `IS NOT NULL` — a comparison with NULL would return incorrect results (e.g. `column_name = NULL`):
+- The correct way to check if a parameter is empty uses `IS NULL` / `IS NOT NULL` — a comparison with NULL (e.g. `column_name = NULL`) would return incorrect results:
 
 ```
 -- rows where the parameter is available
@@ -129,19 +131,25 @@ WHERE spectral_range_min IS NOT NULL
 WHERE spectral_range_min IS NULL
 ```
 
-- A tolerant clause is not a filter: `WHERE c3min > 200` silently drops the rows where `c3min` is NULL — you may believe that the service has no data above 200 km while this is actually not specified. If a column matters, check first that it is populated:
+- Filters in the WHERE clause will therefore reject absent values: `WHERE c3min > 200` silently drops the rows where `c3min` is NULL. This is not necessarily what you expect, especially with the != operator; depending on the context, you may want to write:
 
 ```
-SELECT COUNT(*), COUNT(c1min), COUNT(time_min) FROM titan_profiles.epn_core
+SELECT * FROM titan_profiles.epn_core WHERE species != 'HCN' OR species IS NULL
 ```
 
-→ 6416 / 6416 / 0: on this service every granule has coordinates, but none has an acquisition time (a known peculiarity in this version of `titan_profiles`). A time constraint on this service would return nothing because the column is empty.
+If a column matters, check first that it is populated:
 
-**Optional parameters:** EPN-TAP allows optional and free parameters in service tables. Do not assume that such parameters are present in all related services, e.g., `solar_longitude_min/max` (optional) is often present in atmospheric services but not always; `mars_year` (free parameter) is only present in a few services which require it. Querying on absent parameter will produce an ADQL error.
+```
+SELECT COUNT(*), COUNT(c1min), COUNT(species) FROM titan_profiles.epn_core
+```
+
+→ 6416 / 6416 / 1146: on this service every granule has coordinates, but only some have indication of species (the others are T/P profiles only). 
+
+**Optional parameters:** EPN-TAP allows optional and free parameters in service tables. Do not assume that such parameters are present in all related services, e.g., `solar_longitude_min/max` (optional) is often present in atmospheric services but not always; `mars_year` (free parameter) is only present in a few services which require it. Queries on absent parameters will produce an ADQL error.
 
 ## 4- Ranges and intervals
 
-Coverages are always provided as intervals defined by two columns (`time_min`/`time_max`, `spectral_range_min`/`max`, `solar_longitude_min`/`max`, `c1min`/`c1max`...).
+Coverages are always provided as intervals defined by two columns to cover all situations (`time_min`/`time_max`, `spectral_range_min`/`max`, `solar_longitude_min`/`max`, `c1min`/`c1max`...).
 
 - To select granules *entirely included* in a search range, constrain both ends:
 
@@ -167,6 +175,8 @@ This is a particular case of the previous one, providing less results.
 
 ## 5- Explore and sort
 
+(If you are running these queries from TOPCAT's TAP panel, set Query mode to Quick Look to get immediate results)
+
 First check what `granule_gid` tells you, as it is intended to group granules of similar nature. The logic is however left to the provider and depends on the service (in this case, different types of profiles).
 
 ```
@@ -182,29 +192,30 @@ GROUP BY species ORDER BY COUNT(*) DESC
 
 → on `titan_profiles`: an empty species first (the temperature/pressure profiles, 5270 granules), then C2H2 (284), C2H6 (282), HCN (282), and so on.
 
-Use `ORDER BY` when the order matters, and remember that `TOP n` without `ORDER BY` does not guarantee which rows are returned:
+Use `ORDER BY` when the order matters. The sort is performed before the `TOP` cut, so `TOP n` always returns the same list. Conversely, `TOP n` without `ORDER BY` does not guarantee which rows are returned:
 
 ```
-SELECT TOP 20 granule_uid, time_min, time_max
+SELECT TOP 20 granule_uid, c1min, c1max
 FROM titan_profiles.epn_core
-ORDER BY time_min
+ORDER BY c1min
 ```
 
 # Part II — Advanced
 
 ## 6- Finding services and tables: registry, TOPCAT, TAP_SCHEMA
 
-A basic problem is to identify a table of interest (which server, which schema?). The VO addresses this question with a global registry of services which keeps track of all public information. The registry can also be queried with TAP but this can however be demanding, especially for the many astronomy services. Shortcuts exist:
+A basic problem is to identify a table of interest for your science (which server, which schema?). The VO addresses this question with a global registry of services which keeps track of all public information. The registry can also be queried with TAP but this can however be demanding, especially for the many astronomy services. Shortcuts exist:
 
 - The **VESPA portal** uses a local registry of validated EPN-TAP services. Queries from the entry page are sent to all these services, so you can identify tables of interest from their content
 - From **TOPCAT**'s TAP window you can search services in the VO registry by keywords. The Select service tab will identify servers of interest (Keywords field, possibly using the By Service Properties sub-tab, checking the Description box): type `PADC`, select the Paris node, and the list of `*.epn_core` tables is there. Then go to the Use service tab and enter a keyword in the Find field, with the description box checked (e.g., `mars`)
+- Aladin uses a similar system to search its data tree. The Select field at the bottom left accepts keywords and expressions. Look for EPN-TAP results in the Solar System > Tabular data directory (other results in Solar System are HiPS)
 - The **VO registry** also has web interfaces (not covered here; the clients above wrap it)
 
-When looking for details on a server's tables, TOPCAT Use Service panel provides several subtabs. See also its examples on TAP_SCHEMA (you may want to set Query mode to Quick Look to get immediate results).
+When looking for details on a server's tables, TOPCAT's Use Service panel provides several subtabs. See also its examples about TAP_SCHEMA (you may want to set Query mode to Quick Look to get immediate results).
 
 ## 7- Hashlist columns
 
-Columns such as `measurement_type` (or `alt_target_name` in some services) hold hash-separated lists. `LIKE '%phys.abund%'` mostly works but will also match substrings; the function `ivo_hashlist_has` does it properly:
+Columns such as `measurement_type` (or `alt_target_name` in some services) hold hash-separated lists. `LIKE '%phys.abund%'` mostly works but will also match substrings. The function `ivo_hashlist_has` properly splits the value into sub-strings:
 
 ```
 SELECT TOP 10 granule_uid FROM titan_profiles.epn_core
@@ -215,18 +226,26 @@ This syntax is not standard ADQL but is supported by most EPN-TAP servers (those
 
 ## 8- Using footprints
 
-Some services expose spatial footprints in two possible formats: `s_region` provides a contour (STC-S format), while `coverage` provides a MOC or ST-MOC (ascii serialization).
+Some services expose complex spatial footprints in two possible formats: `s_region` provides a contour (STC-S format), while `coverage` provides a MOC or ST-MOC (ascii serialization). Such footprints are typically more accurate (and smaller) than bounding boxes built from C1/C2.
 
-The ADQL geometric functions (`POINT`, `CIRCLE`, `CONTAINS`, `INTERSECTS`...) apply to contours. They have been originally designed for celestial footprints and their use can be difficult on planetary targets (e.g., issues can occur at the poles, or with very large footprints).
+The ADQL geometric functions (`POINT`, `CIRCLE`, `CONTAINS`, `INTERSECTS`...) apply to contours. They have been originally designed for celestial footprints and their use can be difficult on planetary targets (e.g., issues can occur at the poles, or with very large footprints such as disk images).
 
-Functions on MOC provide more robust and faster results in most clients. The same ADQL functions can be used (at least on recent DaCHS servers), for instance:
+MOC usage is more robust and faster in python (use MOCpy and MOCset libraries). In ADQL context, the same geometric functions can be used on MOC (at least on recent DaCHS servers), for instance:
 
 ```
 SELECT TOP 10 * FROM vvex.epn_core 
 WHERE 1=contains(MOC('2/185'), coverage)
 ```
 
-A practical difficulty is to handle long ascii strings - but you can remove the highest orders if needed.
+Here, the MOC command builds the searched footprint from an ascii string. A practical difficulty is to handle long ascii strings - but you can remove the highest orders if needed.
+
+The MOC command can also convert a `s_region` to MOC, with the desired order as a first argument:
+
+```
+SELECT TOP 10 MOC(5, s_region) FROM lunar_craters.epn_core
+```
+
+The result is a powerful help to cross-match different services.
 
 <img src="img/Fig_1.png" width="500">
 
@@ -235,10 +254,17 @@ A practical difficulty is to handle long ascii strings - but you can remove the 
 
 ## 9- Target names
 
-Target names are difficult to handle for solar system bodies, which have several designations. New designations may appear over time (in particular: asteroid or satellite names) but are not always updated in services tables.
+Target names are difficult to handle for solar system bodies, which have many designations. New designations may appear over time (in particular: asteroid or satellite names) but are not always updated in services tables.
 
-- Use quaero (or another name resolver) to retrieve all aliases of the target and run the query on all aliases if possible. This is what the VESPA portal does when selecting a proposed value in the target_name field.
-- When using a single value, query the `alt_target_name` parameter rather than the `target_name` one (or both) when looking for many small bodies.
+- Use quaero (or another name resolver) to retrieve all aliases of the target and run the query on all aliases if possible. This is what the VESPA portal does when selecting a proposed value in the target_name field
+- When using a single value, query the `alt_target_name` parameter rather than the `target_name` one (or both) to make sure you retrieve all results, especially when looking for many small bodies
+- You may also want to specify `target_class` to remove the few homonyms
+
+This is an example of query generated by the VESPA portal when using quaero:
+
+```
+SELECT * FROM m4ast.epn_core WHERE (1 = ivo_hashlist_has(lower("target_name"),lower('Vesta')) OR 1 = ivo_hashlist_has(lower("target_name"),lower('00004')) OR 1 = ivo_hashlist_has(lower("target_name"),lower('1807 FA')) OR 1 = ivo_hashlist_has(lower("target_name"),lower('20000004')) OR 1 = ivo_hashlist_has(lower("target_name"),lower('4')) OR 1 = ivo_hashlist_has(lower("target_name"),lower('I07F00A'))) AND ("target_class" LIKE '%asteroid%')
+```
 
 ## 10- Command line queries
 
@@ -285,4 +311,5 @@ Direct ADQL in TOPCAT, TAPHandle or python, gives finer control: on the returned
 - **Where to run queries**: [Data_access.md](https://github.com/epn-vespa/tutorials/blob/master/misc/data-access/Data_access.md) — VESPA portal, TOPCAT, SPLAT-VO, CASSIS, Aladin, TAPhandle, python
 - **A complete worked example**: [TOPCAT as an EPN-TAP client - Titan profiles](https://github.com/epn-vespa/tutorials/blob/master/misc/Tuto_Topcat_generic/TOPCAT_client_Titan.md) — from query to interactive plots
 - **Cross-matching services**: [TNO_spectroscopy](https://github.com/epn-vespa/tutorials/blob/master/surfaces/TNO_spect/TNO_spectroscopy.md) — joins, `alt_target_name` and hash lists in practice
+- **Learn ADQL properly**: [A Short Course on ADQL](https://docs.g-vo.org/adql/notes.pdf) (GAVO) — a full course with exercises and solutions, beyond the EPN-TAP specificities
 - **References**: [IVOA ADQL 2.1](https://ivoa.net/documents/ADQL) and the [EPNCore 2.0 specification](https://ivoa.net/documents/EPNTAP/)

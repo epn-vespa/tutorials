@@ -119,6 +119,16 @@ The following tutorials illustrate how VESPA and VO tools can be used in various
 * [Plotting exoplanets with TOPCAT and Aladin — simple plots](http://www.europlanet-vespa.eu/tutos/vo_description_basic.pdf)
 * [Plotting exoplanets with TOPCAT and Aladin — advanced plots](http://www.europlanet-vespa.eu/tutos/vo_more_advanced.pdf)
 
+
+---
+
+# Beyond planetary science
+
+General VO tutorials (stellar and extragalactic data, VO tools, Simbad, CDS services, Heliophysics...)
+are listed on the 
+
+* VESPA web site, [tutorials page](http://www.europlanet-vespa.eu/tutos.shtml)
+
 ---
 
 # Reference material
