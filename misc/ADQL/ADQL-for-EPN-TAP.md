@@ -83,7 +83,7 @@ Parameters in `epn_core` tables are always provided with given units and convent
 - **Physical quantities** are identified by UCD descriptors in **`measurement_type`** 
 - **Multiple values** are accepted for many parameters, as lists separated by `#` (e.g. `phys.pressure#phys.temperature#phys.abund`)
 
-You very often want to plot metadata from the table in TOPCAT to understand its content. This may involve conversions (e.g., time and spectral coordinates) which are described in [Setting up tools.md](https://github.com/epn-vespa/tutorials/blob/master/misc/setting_up_tools/setting_up_tools.md).
+You very often want to plot metadata from the table in TOPCAT to understand a data collection. This may involve conversions (e.g., time and spectral coordinates) which are described in [Setting up tools.md](https://github.com/epn-vespa/tutorials/blob/master/misc/setting_up_tools/setting_up_tools.md).
 
 ## 3- Filtering
 
@@ -159,7 +159,7 @@ Coverages are always provided as intervals defined by two columns to cover all s
 WHERE time_min >= 2456650 AND time_max <= 2457120
 ```
 
-- To select granules *overlapping* (partly included in) a range (e.g. solar longitudes 30–40°), invert the bounds:
+- To select granules *overlapping* (partly included in) a range (e.g. solar longitudes 30–40°), invert the bounds and conditions:
 
 ```
 WHERE solar_longitude_min <= 40 AND solar_longitude_max >= 30
@@ -210,14 +210,14 @@ A basic problem is to identify a table of interest for your science (which serve
 
 - The **VESPA portal** uses a local registry of validated EPN-TAP services. Queries from the entry page are sent to all these services, so you can identify tables of interest from their content
 - From **TOPCAT**'s TAP window you can search services in the VO registry by keywords. The Select service tab will identify servers of interest (Keywords field, possibly using the By Service Properties sub-tab, checking the Description box): type `PADC`, select the Paris node, and the list of `*.epn_core` tables is there. Then go to the Use service tab and enter a keyword in the Find field, with the description box checked (e.g., `mars`)
-- Aladin uses a similar system to search its data tree. The Select field at the bottom left accepts keywords and expressions. Look for EPN-TAP results in the Solar System > Tabular data directory (other results in Solar System are HiPS)
+- **Aladin** uses a similar system to search its data tree. The Select field at the bottom left accepts keywords and expressions. Look for EPN-TAP results in the Solar System > Tabular data directory (other results in Solar System are planetary HiPS)
 - The **VO registry** also has web interfaces (not covered here; the clients above wrap it)
 
 When looking for details on a server's tables, TOPCAT's Use Service panel provides several subtabs. See also its examples about TAP_SCHEMA (you may want to set Query mode to Quick Look to get immediate results).
 
 ## 7- Hashlist columns
 
-Columns such as `measurement_type` (or `alt_target_name` in some services) hold hash-separated lists. `LIKE '%phys.abund%'` mostly works but will also match substrings. The function `ivo_hashlist_has` properly splits the value into sub-strings:
+Columns such as `measurement_type` (or `alt_target_name` in some services) may hold hash-separated lists. `LIKE '%phys.abund%'` mostly works but will also match substrings. The function `ivo_hashlist_has` properly splits the value into sub-strings:
 
 ```
 SELECT TOP 10 granule_uid FROM titan_profiles.epn_core
@@ -228,11 +228,11 @@ This syntax is not standard ADQL but is supported by most EPN-TAP servers (those
 
 ## 8- Using footprints
 
-Some services expose complex spatial footprints in two possible formats: `s_region` provides a contour (STC-S format), while `coverage` provides a MOC or ST-MOC (ascii serialization). Such footprints are typically more accurate (and smaller) than bounding boxes built from C1/C2.
+Some services expose complex spatial footprints in two possible formats: `s_region` provides a contour (STC-S format), while `coverage` provides a MOC or ST-MOC (ascii serialization). Such footprints are typically more accurate (smaller) than bounding boxes built from C1/C2 coordinates.
 
-The ADQL geometric functions (`POINT`, `CIRCLE`, `CONTAINS`, `INTERSECTS`...) apply to contours. They have been originally designed for celestial footprints and their use can be difficult on planetary targets (e.g., issues can occur at the poles, or with very large footprints such as disk images).
+The ADQL geometric functions (`POINT`, `CIRCLE`, `CONTAINS`, `INTERSECTS`...) apply to contours. They have been originally designed for celestial footprints and their use can be difficult on planetary targets (e.g., issues can occur at the poles, or with very large footprints of orbital images).
 
-MOC usage is more robust and faster in python (use MOCpy and MOCset libraries). In ADQL context, the same geometric functions can be used on MOC (at least on recent DaCHS servers), for instance:
+MOC usage is more robust and faster in python (use MOCpy and MOCset libraries). In ADQL context, the same geometric functions can be used on MOC (at least on recent DaCHS servers), for instance (Fig. 1):
 
 ```
 SELECT TOP 10 * FROM vvex.epn_core 
@@ -247,7 +247,7 @@ The MOC command can also convert a `s_region` to MOC, with the desired order as 
 SELECT TOP 10 MOC(5, s_region) FROM lunar_craters.epn_core
 ```
 
-The result is a powerful help to cross-match different services.
+This syntax is a powerful help to cross-match different services on spatial footprints.
 
 <img src="img/Fig_1.png" width="500">
 
@@ -260,7 +260,8 @@ Target names are difficult to handle for solar system bodies, which have many de
 
 - Use quaero (or another name resolver) to retrieve all aliases of the target and run the query on all aliases if possible. This is what the VESPA portal does when selecting a proposed value in the target_name field
 - When using a single value, query the `alt_target_name` parameter rather than the `target_name` one (or both) to make sure you retrieve all results, especially when looking for many small bodies
-- You may also want to specify `target_class` to remove the few homonyms
+- You may want to also specify `target_class` to remove the few homonyms
+- Beware however that some services publish variations on names which are ot covered by quaero (e.g., removed spaces, transcription of non-ascii characters, etc)
 
 This is an example of query generated by the VESPA portal when using quaero:
 
@@ -305,9 +306,9 @@ wget -qO- "http://voparis-tap-planeto.obspm.fr/tap/sync?REQUEST=doQuery&LANG=ADQ
 
 If you expect many requests and want to see all results:
 
-- Remove the limit of returned rows (`TOP n`) but also check the client-side row limit (TOPCAT, TAPHandle, and most VO tools have one. It is called Max Rows in TOPCAT, Result limit in TAPHandle, Limit to in DaCHS, etc)
+- Remove the limit of returned rows in the query (`TOP n`) but also check the client-side row limit (TOPCAT, TAPHandle, and most VO tools have one. It is called `Max Rows` in TOPCAT, `Result limit` in TAPHandle, `Limit to` in DaCHS, etc)
 - Use asynchronous execution for long-running queries (`/tap/async`, or the async option of your client), and poll the job. Some clients can specify a time-out limit in this mode
-- On archives with millions of granules (e.g. PSA interface), query metadata in slices (by target, by time range) rather than with one broad `SELECT *` — see the service-specific rules
+- On archives with millions of granules (e.g. PSA interface), query metadata in slices (by target, by time range) rather than with one broad `SELECT *`, and add filters on parameters — see the service-specific rules
 
 ## ADQL or the VESPA portal?
 
