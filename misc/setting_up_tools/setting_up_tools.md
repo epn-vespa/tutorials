@@ -276,7 +276,7 @@ This new column has type = string and cannot be used on plot axes (this produces
 
 To show time / dates easily in TOPCAT plots, the main solutions are:
 
-**Using the Time series window** 
+**Using the Time series plotting window** 
 
 It is similar to the plane plotting window, but automatically handles time as X axis
 
@@ -288,7 +288,7 @@ It is similar to the plane plotting window, but automatically handles time as X 
 
 You can use the plane plot window and its functionalities as usual by converting JD to decimal year first:
 
-- in the plot field, enter: `mjdToDecYear(jdToMjd(time_min))`
+- in the plot X field, enter: `mjdToDecYear(jdToMjd(time_min))`
 
 
 
