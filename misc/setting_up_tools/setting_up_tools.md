@@ -6,7 +6,8 @@
 [Planetary mapping](#1--planetary-mapping)  
 [3D shape models](#2--3d-shape-models)  
 [Spectra](#3--spectra)  
-[SAMP connectivity](#4--samp-connectivity-check)  
+[Time series](#4--time series)  
+[SAMP connectivity](#5--samp-connectivity-check)  
 [Links](#links)  
 
 
@@ -15,9 +16,10 @@
 | Version | Author   | Notes     |
 | ------- |:--------:| ---------:|
 | 1.0     | S. Erard | 6/9/2017  |
-| 1.1     | S. Erard | 2/11/2024 |
-| 1.2     | S. Erard | 28/3/2025 |
-| 1.3     | S. Erard | 8/10/2026 |
+| 1.1     | S. Erard | 2/11/2024 modernized |
+| 1.2     | S. Erard | 28/3/2025 add 3D shapes |
+| 1.3     | S. Erard | 8/10/2026 add SAMP and spectra |
+| 1.4     | S. Erard | 7/12/2026 add time series |
 
 ### Requirements and dependencies
 
@@ -230,6 +232,13 @@ EPN-TAP describes the data according to fixed unit and scale conventions. The sp
 - CASSIS performs a check of scales and units before plotting, possibly applying conversions. Support for reflectance may be limited, though.
 - SPLAT-VO performs no check and will happily superpose different quantities (like TOPCAT does). The user has to check plot consistency to avoid, e.g., superposing a radiance in W/m²/µm/sr with a dimensionless reflectance factor.
 - SPLAT-VO can convert units on both axes manually (View > Modify spectral coordinates / data units), but data conversions are limited to flux units.
+
+For other cases (e.g. TOPCAT has no spectral conversion functions), the generic conversion of spectral coordinates is (notice the inversion):
+
+```
+λmin (micrometers) = 2.99792458 · 10^14 /spectral_range_max (Hz)
+λmax (micrometers) = 2.99792458 · 10^14 /spectral_range_min (Hz)
+```
 
 In SPLAT-VO, the plot title is updated only in some configurations, and the default value is obscure. You may need to change it in order to reuse the plots:
 

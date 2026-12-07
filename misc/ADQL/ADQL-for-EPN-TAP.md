@@ -83,6 +83,8 @@ Parameters in `epn_core` tables are always provided with given units and convent
 - **Physical quantities** are identified by UCD descriptors in **`measurement_type`** 
 - **Multiple values** are accepted for many parameters, as lists separated by `#` (e.g. `phys.pressure#phys.temperature#phys.abund`)
 
+You very often want to plot metadata from the table in TOPCAT to understand its content. This may involve conversions (e.g., time and spectral coordinates) which are described in [Setting up tools.md](https://github.com/epn-vespa/tutorials/blob/master/misc/setting_up_tools/setting_up_tools.md).
+
 ## 3- Filtering
 
 String values take **single quotes** (double quotes are reserved for identifiers in ADQL):
