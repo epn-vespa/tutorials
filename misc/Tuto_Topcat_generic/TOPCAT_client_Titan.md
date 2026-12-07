@@ -88,7 +88,7 @@ WHERE target_name = 'Titan'
 
 ## 2- Inspect the table
 
-Click the Display Table Cells icon to open the table
+Click the Display Table Cells icon (or Views > Table data) to open the table
 
 <img title="Titan table in TOPCAT" src="img/Fig_4.png" alt="Fig_4.png" width="493">
 
@@ -107,7 +107,7 @@ Click the Display Table Cells icon to open the table
 
 ### Plot profile locations on Titan
 
-- The granule table contains the coordinates of each profile on Titan (body-fixed frame): select the table in the main window and open Views / Sky Plot — this will plot the foot of each profile on the surface. `c1min/c2min` are populated for all granules, with c1 always provided as Eastward longitude (the data files may follow another convention, e.g. Westward in the Vinatier et al. 2020 file headers; these values have been converted when building the table)
+- The granule table contains the coordinates of each profile on Titan (body-fixed frame): select the table in the main window and open Graphics > Sky Plot — this will plot the foot of each profile on the surface. `c1min/c2min` are populated for all granules, with c1 always provided as Eastward longitude (the data files may follow another convention, e.g. Westward in the Vinatier et al. 2020 file headers; these values have been converted when building the table)
 - In Axes / Projection, unselect "Reflect longitude axis" so that Eastern longitudes are used, and uncheck Sexagesimal in Axis / Grid to match the usual convention
 
 > **Note:** Whenever the footprints are not punctual, add an Area layer in the Sky Plot window to display them (shapes from `s_region` or MOC from `coverage`).
@@ -123,7 +123,7 @@ A common requirement is to easily access data provided in files linked from the 
 
 ### Plot a profile on selection
 
-- With the table selected in the main window, go to the menu Views / Activation Actions
+- With the table selected in the main window, go to the menu Views > Activation Actions
 - Click and select Plot Table; set the plot type to Plane and check that Table location is set to access\_url (link to the file). The columns in the plain-text profiles are for example (depending on the type of profile): `Altitude(km)`, `Pressure(mbar)`, `q(VMR)`, `q_min(VMR)`, `q_max(VMR)`, `sigma`, `Temperature(K)`
 - Click Invoke now… — the profile of the current row displays in the plot window
 - Choose the quantity to visualize on this first plot: it will be maintained for all subsequent selections. By default the profile is displayed from the first two columns (pressure vs altitude in this case). Exchange X/Y to get altitude on the Y axis, which is more usual to display vertical profiles. You can choose your favorite quantity in X (e.g. abundance `q(VMR)`).
@@ -144,7 +144,7 @@ A common requirement is to easily access data provided in files linked from the 
 - In the Activation Actions window, check the Load Table action: selecting a row retrieves the file under `access_url` (check the `access_format` column first, and set Table format accordingly — (auto) cover both VOTable and FITS tables, other formats such as ascii or CSV must be selected)
 - Many formats are supported, the same that can be ingested directly (including PDS4 *tables*). Activation actions cannot mix formats, however: select rows with the same `access_format` first, then invoke the action - again, you can define a subset for each type
 - The Download URL action directly downloads files on your disk. First check the download directory carefully, especially on Mac (files may end up in TOPCAT's bundle)
-- The lightning & film icon (Selected Action on All Rows) applies the action to the whole current subset at once — a quick way to load all profiles before sending them to another tool, e.g. to compute a regional average (the next two icons will become available to pause or stop the sequence, and are helpful if you realize that the table is too long to be handled easily)
+- The lightning & film icon (Invoke Selected Action on All Rows) applies the action to the whole current subset at once — a quick way to load all profiles before sending them to another tool, e.g. to compute a regional average (the next two icons will become available to pause or stop the sequence, and are helpful if you realize that the table is too long to be handled easily)
 - A journal of actions is written in the Results field at the bottom (OK / fails)
 
 See the [Datalink tutorial](https://github.com/epn-vespa/tutorials/blob/master/misc/datalink/DataLink.md) for illustrations of the method. 

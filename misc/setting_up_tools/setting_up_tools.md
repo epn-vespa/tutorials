@@ -276,13 +276,13 @@ This new column has type = string and cannot be used on plot axes (this produces
 
 To show time / dates easily in TOPCAT plots, the main solutions are:
 
-**Using the Time series plotting window** 
+**Using the Time plot window** 
 
 It is similar to the plane plotting window, but automatically handles time as X axis
 
-- you need to specify the time scale after the Time field. Use JD for EPNCore tables: the axis then displays calendar dates
+- you need to specify the time format after the Time field. Use JD for EPNCore tables: the axis then displays calendar dates
 - in contrast with the plane plot window, adding a new positional plot adds a new, separated plot sharing the same X axis - this is usually what you want to plot different quantities over the same time range. You can also define additional axes in the Axes>Secondary tab.
-- the time series window contains a spectrogram layer adapted to dynamic spectra
+- the time plot window contains a spectrogram layer adapted to dynamic spectra, and a specific histogram mode.
 
 **Converting JD to a numeric date**
 

@@ -118,7 +118,7 @@ To browse the spectra quickly:
 
 (in this case you may want to define a subset excluding Pluto which is given with another scale - select the spectrum and click the second button on the top left corner of the data table)
 
-* With the match result table selected, go to the menu  Views > Activation actions 
+* With the match result table selected, go to the menu Graphics > Activation actions 
 * Select and check Plot Table in the left menu, click Invoke Now…
 * The plot window will open and display something
 * Set up the display as you wish, e.g.: reflectance(wavelength), with Form = Add line 
@@ -135,7 +135,7 @@ To browse the spectra quickly:
 You can download all spectra at once, so they are ready to use in composite plots:
 
 * Select and check the Load Table action
-* Use the lightning & film icon (= Selected Action on All Rows) to apply it to the current subset
+* Use the lightning & film icon (= Invoke Selected Action on All Rows) to apply it to the current subset
 
 
 ### 4- Alternative solutions
