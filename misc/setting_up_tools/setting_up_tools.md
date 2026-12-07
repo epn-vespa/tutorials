@@ -6,7 +6,7 @@
 [Planetary mapping](#1--planetary-mapping)  
 [3D shape models](#2--3d-shape-models)  
 [Spectra](#3--spectra)  
-[Time series](#4--time series)  
+[Time series](#4--time-series)  
 [SAMP connectivity](#5--samp-connectivity-check)  
 [Links](#links)  
 
