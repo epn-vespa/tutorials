@@ -131,7 +131,7 @@ Now, to interrogate the datalink service :
 *Fig. 8: Activating the Datalink table in the Actions window*
 
 - Click on one row of the epn_core table, the datalink table will be displayed. 
-  The DataLink window in TOPCAT displays the links associated with the selected row, each with a choice of per-link actions (load table, display, send via SAMP…), similar to the activation actions available for the main table.
+  The DataLink window in TOPCAT displays the links associated with the selected row, each with a choice of per-link actions (load table, display, Download URL, send via SAMP…), similar to the activation actions available for the main table.
 
 
 - In this service, the DataLink response lists links to VOTables. 

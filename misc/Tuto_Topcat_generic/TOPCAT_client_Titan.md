@@ -21,7 +21,7 @@ TOPCAT is a powerful alternative to the VESPA portal to handle EPN-TAP data serv
 
 ### Requirements and dependencies
 
-Download the latest version of TOPCAT: [https://www.star.bris.ac.uk/~mbt/topcat/](https://www.star.bris.ac.uk/~mbt/topcat/)
+Download the latest version of TOPCAT (≥ 4.6): [https://www.star.bris.ac.uk/~mbt/topcat/](https://www.star.bris.ac.uk/~mbt/topcat/)
 
 Basic knowledge of the [VESPA portal](https://vespa.obspm.fr), see here: [Overview of the VESPA portal](https://github.com/epn-vespa/tutorials/blob/master/misc/vespa-portal/vespa-portal.md)
 
@@ -142,8 +142,10 @@ A common requirement is to easily access data provided in files linked from the 
 ### Load the data files in TOPCAT
 
 - In the Activation Actions window, check the Load Table action: selecting a row retrieves the file under `access_url` (check the `access_format` column first, and set Table format accordingly — (auto) cover both VOTable and FITS tables, other formats such as ascii or CSV must be selected)
-- Activation actions cannot mix formats: select rows of the same `access_format` first, then invoke the action - again, you can define a subset for each type
+- Many formats are supported, the same that can be ingested directly (including PDS4 *tables*). Activation actions cannot mix formats, however: select rows with the same `access_format` first, then invoke the action - again, you can define a subset for each type
+- The Download URL action directly downloads files on your disk. First check the download directory carefully, especially on Mac (files may end up in TOPCAT's bundle)
 - The lightning & film icon (Selected Action on All Rows) applies the action to the whole current subset at once — a quick way to load all profiles before sending them to another tool, e.g. to compute a regional average (the next two icons will become available to pause or stop the sequence, and are helpful if you realize that the table is too long to be handled easily)
+- A journal of actions is written in the Results field at the bottom (OK / fails)
 
 See the [Datalink tutorial](https://github.com/epn-vespa/tutorials/blob/master/misc/datalink/DataLink.md) for illustrations of the method. 
 
@@ -154,7 +156,7 @@ You can also display a context image for georeferenced data using the Display Hi
 
 Any table loaded in TOPCAT can be dispatched to other VO tools via SAMP (Interoperability menu):
 
-- Start the target tool and make sure it is connected to the SAMP hub (TOPCAT is connected by default). It will receive all messages but will only load data it can handle
+- Start the tool of interest and make sure it is connected to the SAMP hub (TOPCAT is connected by default). It will receive all messages but will only load data it can handle
 - Send table to… SPLAT-VO or Aladin — the receiving tool decides how to display the data
 
 <img title="SAMP in TOPCAT" src="img/Fig_7.png" alt="Fig_7.png" width="650">
