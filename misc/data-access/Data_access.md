@@ -320,6 +320,7 @@ This downloads the file itself.
 
 Check `access_format` first: the file format depends on the service. Table-like files (VOTable, FITS table…) are read directly by Astropy:
 
+
 ```python
 import matplotlib.pyplot as plt
 from astropy.table import Table
@@ -340,6 +341,11 @@ ax.set_xlabel(label(spectrum[x_name]))
 ax.set_ylabel(label(spectrum[y_name]))
 plt.show()
 ```
+
+
+<img title="TAPhandle query" src="img/python_spectr.png" alt="python_spectr.png"  width="450">
+
+*Figure 9. spectrum read and displayed in python.*
 
 
 ## To go further

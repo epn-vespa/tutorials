@@ -79,6 +79,7 @@ In 3D the difference with the celestial sphere is that the planet is observed fr
 
 - Uncheck "Sexagesimal"
 - Increase "Grid Crowding" cursor value to 30 or 60° tick
+- Extra options are available in this tab, and adding a SkyGrid layer control provides more flexibility on the default grid (although it is intended to plot a different celestial grid).
 
 <img src="img/TOPCAT_SkyPlot_sin.png" width="500" >  
 
