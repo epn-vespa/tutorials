@@ -24,7 +24,7 @@ TOPCAT: [TOPCAT](https://www.star.bristol.ac.uk/mbt/topcat/)
 
 SPLAT-VO: [GAVO SPLAT](https://www.g-vo.org/pmwiki/About/SPLAT)     (use 4-beta at time of writing)
 
-CASSIS: [https://cassis.irap.omp.eu/](https://cassis.irap.omp.eu/)
+CASSIS: [CASSIS](https://cassis.irap.omp.eu/)
 
 • Basic knowledge of the VESPA portal: [https://vespa.obspm.fr](https://vespa.obspm.fr)
 
