@@ -35,13 +35,13 @@ This tutorial walks through an **imaging spectroscopy** use case on the `vvex` s
 
 ### Keywords
 
-Atmospheres
-Venus-Express 
-VIRTIS 
-imaging spectroscopy 
-spectral cube 
-TOPCAT 
-Aladin 
+Atmospheres 
+Venus-Express
+VIRTIS
+imaging spectroscopy
+spectral cube
+TOPCAT
+Aladin
 APERICubes
 
 ## 1- The vvex service and its data
