@@ -216,7 +216,7 @@ See the `Data access in the VO` tutorial for further examples.
 
 ## To go further
 
-- [ADQL queries on EPN-TAP services](https://github.com/epn-vespa/tutorials/blob/master/misc/Jupyter-notebook-access/VVEX_demo.ipynb) — python access to the same data and Jupyter notebooks
+- [Python access to VIRTIS data](https://github.com/epn-vespa/tutorials/blob/master/misc/Jupyter-notebook-access/VVEX_demo_private.ipynb) — python access and Jupyter notebooks
 - [ADQL queries on EPN-TAP services](https://github.com/epn-vespa/tutorials/blob/master/misc/ADQL/ADQL-for-EPN-TAP.md) — query patterns, MOC footprints, vocabularies
 - [Data access in the VO](https://github.com/epn-vespa/tutorials/blob/master/misc/data-access/Data_access.md) — general EPN-TAP data access workflows
 - [Using TOPCAT as an EPN-TAP client](https://github.com/epn-vespa/tutorials/blob/master/misc/Tuto_Topcat_generic/TOPCAT_client_Titan.md) — the Titan atmospheric profiles walkthrough, similar TOPCAT techniques
