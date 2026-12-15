@@ -1,4 +1,4 @@
-## Configuring VO tools for planetary data
+# Configuring VO tools for planetary data
 
 
 [Summary](#summary)  

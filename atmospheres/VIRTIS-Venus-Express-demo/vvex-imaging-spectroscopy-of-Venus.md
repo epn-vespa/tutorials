@@ -1,27 +1,27 @@
 # VIRTIS/Venus-Express: exploring spectral cubes
 
+
+
+## Summary
+
+We're showing how to search for data in EPN-TAP data services from various environments, and display the results. This tutorial uses spectral data as an example.
+
 This tutorial walks through an **imaging spectroscopy** use case on the `vvex` service: finding VIRTIS spectral cubes of Venus, checking their footprints and observing conditions, downloading one cube, and extracting spectra from it with VO tools. 
 
-
-
-
-[Change log](#change-log)
-[Requirements and dependencies](#requirements-and-dependencies)
-[Keywords](#keywords)
-[1- The VVEx service and its data](#1--the-vvex-service-and-its-data)
-[2- Find the cubes](#2--find-the-cubes)
-[3- Inspect the metadata in TOPCAT](#3--inspect-the-metadata-in-topcat)
-[4- Footprints](#4--footprints)
-[5- Get a cube](#5--get-a-cube)
-[6- Explore the cube in APERICubes](#6--explore-the-cube-in-apericubes)
-[7- Analysing the spectra in VO tools](#7--analysing-the-spectra-in-vo-tools)
-[To go further](#to-go-further)
+[The VVEx service and its data](#1--the-vvex-service-and-its-data)  
+[Find the cubes](#2--find-the-cubes)  
+[Inspect the metadata in TOPCAT](#3--inspect-the-metadata-in-topcat)  
+[Footprints](#4--footprints)  
+[Get a cube](#5--get-a-cube)  
+[Explore the cube in APERICubes](#6--explore-the-cube-in-apericubes)  
+[Analysing the spectra in VO tools](#7--analysing-the-spectra-in-vo-tools)  
+[To go further](#to-go-further)  
 
 ### Change log
 
 | Version | Author | Notes |
 | ------- | ------ | ----- |
-| 1.4 | S. Erard, B. Cecconi, P. Le Sidaner, F. Henry, R. Savalle, C. Chauvin | 7/1/2017 Original VIRTIS/Venus-Express demo |
+| 1.4 | S. Erard, B. Cecconi, P. Le Sidaner, F. Henry, <br> R. Savalle, C. Chauvin | 7/1/2017 Original VIRTIS/Venus-Express demo |
 | 2.0 | S. Erard, C. Azria | 15/12/2026 Rebuilt with modern tools |
 
 ### Requirements and dependencies
