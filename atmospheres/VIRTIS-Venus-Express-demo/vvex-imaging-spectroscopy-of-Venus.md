@@ -35,7 +35,14 @@ This tutorial walks through an **imaging spectroscopy** use case on the `vvex` s
 
 ### Keywords
 
-Venus; Venus-Express; VIRTIS; imaging spectroscopy; spectral cube; EPN-TAP; VESPA; TOPCAT; Aladin; APERICubes
+Atmospheres
+Venus-Express 
+VIRTIS 
+imaging spectroscopy 
+spectral cube 
+TOPCAT 
+Aladin 
+APERICubes
 
 ## 1- The vvex service and its data
 
@@ -185,7 +192,7 @@ To push the results to desktop tools:
 - images and cubes display in Aladin, spectra in TOPCAT, CASSIS, and SPLAT-VO
 
 
-> Notes: VIRTIS files are read with an IDL library on the APERICubes server. The extracted products are converted to fits, but are only for display —&nbsp;most metadata are lost in the conversion. 
+> Notes: VIRTIS files are read with an IDL/GDL library on the APERICubes server - the same thing can be achieved on a Jupyter notebook with a recent version of IDL and the python bridge installed. The extracted products are converted here to fits, but are only for display —&nbsp;most metadata are lost in the conversion. 
 
 
 ## 7- Analysing the spectra in VO tools
