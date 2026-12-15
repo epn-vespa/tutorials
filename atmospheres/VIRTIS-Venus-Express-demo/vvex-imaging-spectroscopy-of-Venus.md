@@ -96,7 +96,7 @@ In TOPCAT:
 
 - To plot a **cylindrical map** with `c1min` vs `c2min`, select Projection = car0 in the Axes > Projection tab
 - Use **Time plot** with `time_min` vs `c2min` to display the coverage of latitudes over time. Using Aux on `solar_longitude_min` identifies successive Venus years and seasons
-- Clicking a point in any plot highlights it in the other plots and in the table — an easy way to track outliers
+- Clicking a point in any plot highlights it in the other plots and in the table — an efficient way to track outliers
 
 
 <img src="img/TOPCAT_CylMap.png" width="600" alt="Cylindrical map">
@@ -122,14 +122,14 @@ In EPN-TAP, detailed spatial footprints can be provided either in `s_region` (a 
 
 <img src="img/VVEX_MOC.png" width="600" alt="MOC footprints">
 
-*Figure 5. MOC footprints in Aladin, H channel.*
+*Figure 5. MOC footprints in Aladin, a few H channel sessions.*
 
 - **In TOPCAT**: Use the **Area layer** in the Sky Plot window to plot the actual footprints from the `coverage` column of the table.
 
 
 <img src="img/TOPCAT_MOC.png" width="600" alt="MOC footprints">
 
-*Figure 6. MOC footprints in TOPCAT.*
+*Figure 6. MOC footprints in TOPCAT, selection of H channel sessions.*
 
 - **With ADQL**: you can also query the footprints server-side with a spatial constraint - this will work with recent DaCHS servers like this one:
 
@@ -138,14 +138,14 @@ SELECT TOP 10 * FROM vvex.epn_core
 WHERE 1 = contains(MOC('2/185'), coverage)
 ```
 
-- If all else fails (no footprint provided) you can still plot the bounding box easily in the Sky Plot window with a **quadrilateral layer**. Bounding boxes include the actual footprints and may be much larger, but may provide an acceptable approximation for relatively small and regular footprints (this is more adapted to OMEGA footprints than VIRTIS ones)
+- If all else fails (no footprint provided) you can still plot the bounding box easily in the Sky Plot window with a **quadrilateral layer**. Bounding boxes include the actual footprints and may be much larger, but may provide an acceptable approximation for relatively small and regular footprints (this is more adapted to OMEGA than VIRTIS boxes; OMEGA does not provide MOC or contours)
 
 > **Caution**: Where c1 or c2 coordinates are missing (= NULL), no query will provide any result. 
 
 
 <img src="img/TOPCAT_box_OMEGA.png" width="600" alt="bounding boxes">
 
-*Figure 7. Approximate footprint boxes with a quadrilateral layer in TOPCAT, Mars-Express/OMEGA dataset.*
+*Figure 7. Approximate footprint boxes with a quadrilateral layer in TOPCAT, selection of Mars-Express/OMEGA sessions.*
 
 
 ## 5- Get a cube
