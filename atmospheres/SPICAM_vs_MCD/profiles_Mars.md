@@ -39,9 +39,9 @@ The workflow is described in successive steps.
 
 Go to the [VESPA portal](https://vespa.obspm.fr) and ask for the data of interest (Fig.1).
 
-* Search for target = Mars, dataproduct_type = profile
+* Search for target = Mars, dataproduct\_type = profile
 
-<img src="img/1.png" width="600">
+<img src="img2/1.png" width="600">
 
 *Fig. 1: Building the query in the portal*
 
@@ -50,7 +50,7 @@ Go to the [VESPA portal](https://vespa.obspm.fr) and ask for the data of interes
 * Click button "Show All" to see all parameters
 * Browse service content
 * Launch TOPCAT (e.g. by clicking on TOPCAT button in VESPA portal page)
-* Select line  granule_uid = orbit2888A1_temp_SPICAMmeasurements (you can run another query adding this filter from the Data Reference menu)
+* Select line  granule\_uid = orbit2888A1\_temp\_SPICAMmeasurements (you can run another query adding this filter from the Data Reference menu)
 * On bottom left menu "Data selection", click "Send Tables" and validate security dialogues in pop-up windows (Fig.2).
 
 This sends the profile in VOTable format to TOPCAT
@@ -62,7 +62,7 @@ This sends the profile in VOTable format to TOPCAT
 ### 3- In TOPCAT
 
 * Click icon "Plane Plot"
-* (in the Position tab) Select X = CO2_Temp_T100k, and Y = AAMZD 
+* (in the Position tab) Select X = CO2\_Temp\_T100k, and Y = AAMZD 
 * Click Form tab, then the +Form button, select "Add Line" in local menu (Fig.3).
 
 <img src="img/3.png" width="450">
@@ -72,7 +72,7 @@ This sends the profile in VOTable format to TOPCAT
 ### 4- Back to VESPA portal
 
 * Go to the right end of the table
-* Click value in Datalink_url of the selected line. A new page opens (Fig.4).
+* Click value in Datalink\_url of the selected line. A new page opens (Fig.4).
 
 <img src="img/4.png" width="700">
 
@@ -81,11 +81,11 @@ This sends the profile in VOTable format to TOPCAT
 ### 5- DataLink interface
 
 * This page first provides a link which opens the profile in ascii format
-* In the yellow dialogue MCD_scenario, enter "28" (ID of the Martian year used in the simulation) and click "Retrieve data" (Fig.5).
+* In the yellow dialogue MCD\_scenario, enter "28" (ID of the Martian year used in the simulation) and click "Retrieve data" (Fig.5).
 * This opens a VOTable (xml-formatted) in your browser (this is a simulated profile in the same conditions as the observation)
 * Copy the url from your browser and paste it to TOPCAT (click on "Open new Table" icon and paste it in the first field)
 
-<img src="img/5.png" width="750">
+<img src="img2/5.png" width="750">
 
  *Fig. 5: Selecting an MCD scenario in DataLink*
 
@@ -110,5 +110,5 @@ You can similarly load other Martian year scenarios and check if they fit better
 ## To go further
 
 * In TOPCAT you can try other temperature profiles from the same SPICAM file (retrieved assuming other T at the top of the atmosphere)
-* Other services propose measured profiles (NOMAD) or simulations (GEM_Mars) which can be intercompared - but no DataLink is installed at the time of writing.
-* Other EPN-TAP data services include a datalink_url parameter that either links files or calls computing services. You may experiment with them (e.g., hst_planeto)
+* Other services propose measured profiles (NOMAD) or simulations (GEM\_Mars) which can be intercompared - but no DataLink is installed at the time of writing.
+* Other EPN-TAP data services include a datalink\_url parameter that either links files or calls computing services. You may experiment with them (e.g., hst\_planeto)
