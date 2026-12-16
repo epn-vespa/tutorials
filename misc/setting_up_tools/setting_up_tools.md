@@ -15,7 +15,7 @@
 ### Change log
 
 | Version | Author   | Notes     |
-| ------- |:--------:| ---------:|
+| ------- | -------- | --------- |
 | 1.0     | S. Erard | 6/9/2017  |
 | 1.1     | S. Erard | 2/11/2024 modernized |
 | 1.2     | S. Erard | 28/3/2025 add 3D shapes |
@@ -64,12 +64,14 @@ TOPCAT includes several mapping tools (windows) that can be used to display plan
 
 #### Standard settings for planetary maps in  TOPCAT SkyPlot
 
-The SkyPlot window is adapted to planetary mapping in 3D (on a rotating sphere, similar to Aladin) but also to 2D mapping. This is the default mode to map EPNCore tables, since TOPCAT uses average values:
+The SkyPlot window is adapted to planetary mapping in 3D (on a rotating sphere, similar to Aladin) but also to 2D mapping. This is the default mode to map georeferenced (body-fixed) EPNCore tables, and TOPCAT uses average values:
 
 - midLon(c1min, c1max)
 - midLat(c2min, c2max)
 
 In 3D the difference with the celestial sphere is that the planet is observed from outside, and several conventions are different. Spherical mapping may be adapted to ellipsoids, as long as the body shape is reasonably regular.
+
+> Note: see the [Footprints](#2--footprints) section for comments about average coordinates of extended regions
 
 **• For 3D mapping on a sphere:**
 
@@ -92,6 +94,8 @@ In 3D the difference with the celestial sphere is that the planet is observed fr
 
 **• For 2D maps:**
 
+The same settings apply also in this case ("Reflect longitude axis" and no "Sexagesimal).
+
 Two options are available for 2D/flat mapping: car (plate carrée / cylindrical) or Aitoff. The latter is similar to the sinusoidal projection used by NASA in the 90s: all the surface is visible, and it minimises deformations near the poles. Sinusoidal maps were usually centered on (0°,0°).
 
 (in Axes / Projection)
@@ -107,7 +111,7 @@ Two options are available for 2D/flat mapping: car (plate carrée / cylindrical)
 
 #### Standard settings for planetary maps in TOPCAT PlanePlot (cylindrical)
 
-The older PlanePlot window is still available to produce 2D cylindrical maps, and may provide additional flexibility in some cases. This looks more like a simple plot than the SkyPlot window, but it may be more convenient in particular for atmospheric "maps" (e.g., latitude vs time).
+The PlanePlot window is still available to produce 2D cylindrical maps, and may provide additional flexibility in some cases. This looks more like a simple plot than the SkyPlot window, but it may be more convenient in particular for atmospheric "maps" (e.g., latitude vs time).
 
 **• For cylindrical maps with central meridian on the left border**
 
@@ -186,7 +190,7 @@ Also check that the HiPS is correctly oriented in Aladin. If longitudes are reve
 
 To use the new HiPS, just drop the PhobosHips directory itself on the Aladin window.
 
-On this particular example (Phobos): Aladin assumes targets are spherical, therefore large departures from a spherical shape result in mapping errors and unusual representation in 3D. Although you probably don't want to plot Phobos as a 3D sphere, 2D maps (projections other than spheric) are acceptable and commonly used for non-spherical objects. Real problems arise when the lon/lat system is degenerate and does not identify unique locations at the surface (Eros, 67P, etc). In such cases you want to plot your data on 3D shape models - see section 2.
+On this particular example (Phobos): Aladin assumes targets are spherical, therefore large departures from a spherical shape result in mapping errors and unusual representation in 3D. Although you probably don't want to plot Phobos as a 3D sphere, 2D maps (projections other than spheric) are acceptable and commonly used for non-spherical objects. Real problems arise when the lon/lat system is degenerate and does not identify unique locations at the surface (Eros, 67P, etc). In such cases you want to plot your data on [3D shape models](#3--3d-shape-models).
 
 ### 1.3- AladinLite
 
@@ -210,9 +214,9 @@ Most planetary options are available in the [VESPA geoportal](https://github.com
 
 Extended footprints can be displayed in TOPCAT and Aladin using either a bounding box (from `c1/c2` parameters), contour (`s_region`) or MOC (`coverage`). In contrast to celestial observations, Solar System use cases often involve very large footprints which may be challenging to display. 
 
-In TOPCAT, extended footprints are best displayed using the Sky plot window. TOPCAT displays a location marker on plots when a granule is selected; the coordinates of this marker depend on the type of layer in use. When a bounding box, contour, or MOC are plotted together, this may result in several disconnected markers related to the same region, something you want to avoid.  
+In TOPCAT, extended footprints are best displayed in the SkyPlot window. TOPCAT displays a location marker on plots when a granule is selected; the coordinates of this marker depend on the type of layer in use. When a bounding box, contour, or MOC are plotted together, this may result in several disconnected markers related to the same region, something you want to avoid.  
 
-When using a positional layer, the marker location is evaluated from c1/c2 coordinates; if those define a wide bounding box, this evaluation may break down severely in some conditions. The FoV center computed from contours or coverage is more accurate and should be preferred when available. To plot only this in the Sky plot window: 
+When using a positional layer, the marker location is evaluated from c1/c2 coordinates; if those define a wide bounding box, this evaluation may break down severely in some conditions. The FoV center computed from contours or coverage is more accurate and should be preferred when available. To plot only this in the SkyPlot window: 
 
 - Add an Area layer to SkyPlot, choose s_region or coverage
 - Uncheck the Positional layer to hide the bounding box markers

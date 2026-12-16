@@ -2,12 +2,7 @@
 
 
 
-## Summary
-
-We're showing how to search for data in EPN-TAP data services from various environments, and display the results. This tutorial uses spectral data as an example.
-
-This tutorial walks through an **imaging spectroscopy** use case on the `vvex` service: finding VIRTIS spectral cubes of Venus, checking their footprints and observing conditions, downloading one cube, and extracting spectra from it with VO tools. 
-
+[Summary](#summary)  
 [The VVEx service and its data](#1--the-vvex-service-and-its-data)  
 [Find the cubes](#2--find-the-cubes)  
 [Inspect the metadata in TOPCAT](#3--inspect-the-metadata-in-topcat)  
@@ -43,6 +38,12 @@ spectral cube
 TOPCAT
 Aladin
 APERICubes
+
+## Summary
+
+
+This tutorial walks through an **imaging spectroscopy** use case on the `vvex` service: finding VIRTIS spectral cubes of Venus, checking their footprints and observing conditions, downloading one cube, and extracting spectra from it with VO tools. 
+
 
 ## 1- The VVEx service and its data
 
