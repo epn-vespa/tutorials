@@ -72,7 +72,9 @@ This sends the profile in VOTable format to TOPCAT
 ### 4- Back to VESPA portal
 
 * Go to the right end of the table
-* Click value in Datalink\_url of the selected line. A new page opens (Fig.4).
+* Click the link in Datalink\_url of the selected line. A new page opens (Fig.4).
+
+> Alternative: click the Send button in the Datalink column and pick up from the drop-off menu - this gives access to the same options (Fig.5). 
 
 <img src="img/4.png" width="700">
 
