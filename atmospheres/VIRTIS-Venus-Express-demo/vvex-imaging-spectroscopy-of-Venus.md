@@ -179,7 +179,7 @@ APERICubes is a dedicated tool to explore VIRTIS-M data cubes only (either from 
 - Click a location in the image: the corresponding spectrum is plotted below
 - Or select a box region and move it on the image: you get an average spectrum and box statistics, plus a 3D plot and transects
 
-> Note: Venus night side spectra are dominated by the thermal emission of the cloud layer, which is at moderate (~ 250 K) temperature. It is essentially opaque and blocks the emissions of the much warmer (~ 700 K) deep layers. Those however show up through narrow atmospheric "windows", mostly between 1 µm and 2.3 µm. High altitude clouds signatures and O₂ recombination emission superpose on this.
+> Note: Venus night side spectra are dominated by the thermal emission of the cloud layer, which is at moderate temperature (~ 250 K). It is essentially opaque and blocks the emissions of the much warmer (~ 700 K) deep layers. Those however show up through narrow atmospheric "windows" and appear as peaks, mostly between 1 µm and 2.3 µm. High altitude clouds signatures and O₂ recombination emission superpose on this.
 
 <img src="img/APERICubes.png" width="600" alt="APERICubes display">
 
