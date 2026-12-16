@@ -4,10 +4,11 @@
 [Summary](#summary)  
 [Introduction](#introduction)  
 [Planetary mapping](#1--planetary-mapping)  
-[3D shape models](#2--3d-shape-models)  
-[Spectra](#3--spectra)  
-[Time series](#4--time-series)  
-[SAMP connectivity](#5--samp-connectivity-check)  
+[Footprints](#2--footprints)  
+[3D shape models](#3--3d-shape-models)  
+[Spectra](#4--spectra)  
+[Time series](#5--time-series)  
+[SAMP connectivity](#6--samp-connectivity-check)  
 [Links](#links)  
 
 
@@ -19,7 +20,7 @@
 | 1.1     | S. Erard | 2/11/2024 modernized |
 | 1.2     | S. Erard | 28/3/2025 add 3D shapes |
 | 1.3     | S. Erard | 8/10/2026 add SAMP and spectra |
-| 1.4     | S. Erard | 7/12/2026 add time series |
+| 1.4     | S. Erard | 16/12/2026 add time series and footprints|
 
 ### Requirements and dependencies
 
@@ -37,10 +38,13 @@ CASSIS: [https://cassis.irap.omp.eu/](https://cassis.irap.omp.eu/)
 ### Keywords
 
 Data
-Tools
+VO Tools
+Setup
 Mapping
 Plotting
 Spectra
+Time series
+SAMP
 
 ## Summary
 
@@ -201,9 +205,28 @@ Most planetary options are available in the [VESPA geoportal](https://github.com
 
 
 
-## 2- 3D shape models
 
-### 2.1- TOPCAT configuration
+## 2- Footprints
+
+Extended footprints can be displayed in TOPCAT and Aladin using either a bounding box (from `c1/c2` parameters), contour (`s_region`) or MOC (`coverage`). In contrast to celestial observations, Solar System use cases often involve very large footprints which may be challenging to display. 
+
+In TOPCAT, extended footprints are best displayed using the Sky plot window. TOPCAT displays a location marker on plots when a granule is selected; the coordinates of this marker depend on the type of layer in use. When a bounding box, contour, or MOC are plotted together, this may result in several disconnected markers related to the same region, something you want to avoid.  
+
+When using a positional layer, the marker location is evaluated from c1/c2 coordinates; if those define a wide bounding box, this evaluation may break down severely in some conditions. The FoV center computed from contours or coverage is more accurate and should be preferred when available. To plot only this in the Sky plot window: 
+
+- Add an Area layer to SkyPlot, choose s_region or coverage
+- Uncheck the Positional layer to hide the bounding box markers
+- Add a Central Form to this layer to display the FoV centers instead
+
+
+<img src="img/TOPCAT_MOCmarker.png" width="500" >  
+
+*Fig. 6: MOC footprints in TOPCAT. The target marker uniquely identifies the granule selected in the table.*
+
+
+## 3- 3D shape models
+
+### 3.1- TOPCAT configuration
 
 
 From v4.10-3, TOPCAT supports 3D formats in a limited and exploratory form. On some TOPCAT versions, the "ver" option is not available by default when reading a file. If not, you need to enable this option by setting a system property. The simplest way is to add a line:
@@ -224,7 +247,7 @@ Check [this tutorial](https://github.com/epn-vespa/tutorials/blob/master/surface
 
 
 
-## 3- Spectra
+## 4- Spectra
 
 Working with spectral data requires care with scales and units. The situation of Solar System data is more complicated than usual in astronomy, because many observations are performed in reflected light. The most common data scales are radiance, reflectance (divided by the solar flux), transmission, emissivity, and other techniques exist (Raman, etc). Some quantities can be normalized in various ways (e.g., reflectance divided by π or cos(i) ). In addition, two main spectral coordinate scales coexist (frequency/wavenumber, wavelength) which come in various units - velocity axes (km/s) are Doppler-shifted frequencies.
 
@@ -256,14 +279,14 @@ If you need to adjust the plot frame:
 
 
 
-## 4- Time series
+## 5- Time series
 
 EPN-TAP tables always provide `time_min`/`time_max` in Julian Days (JD): e.g. JD 2453371.0 = 31 December 2004, 12:00. These are hardly human-readable and conversions are often welcome to display observations, both in plots and tables.
 
 TOPCAT is the tool of choice for standard time plots. More specialized tools which can be used in the VESPA environment include Autoplot and JHelioviewer.
 
 
-### 4.1- Converting time in TOPCAT tables
+### 5.1- Converting time in TOPCAT tables
 
 A simple way to make table-browsing easier is to convert JD to ISO time string and store it in the table itself. In TOPCAT:
 
@@ -273,7 +296,7 @@ A simple way to make table-browsing easier is to convert JD to ISO time string a
 This new column has type = string and cannot be used on plot axes (this produces a data type error).
 
 
-### 4.2- Displaying dates in TOPCAT
+### 5.2- Displaying dates in TOPCAT
 
 To show time / dates easily in TOPCAT plots, the main solutions are:
 
@@ -295,10 +318,10 @@ You can use the plane plot window and its functionalities as usual by converting
 
 <img src="img/TOPCAT_Time_VVEx.png" width="500" >  
 
-*Fig. 6: Time plot window in TOPCAT (VIRTIS VEx latitude coverage over time).*
+*Fig. 7: Time plot window in TOPCAT (VIRTIS VEx latitude coverage over time).*
 
 
-## 5- SAMP connectivity check
+## 6- SAMP connectivity check
 
 SAMP is a VO protocol to share information between applications on your machine, including web pages. It relies on the SAMP hub to exchange messages - these can point to a file or convey information such as feature coordinates. Non-VO applications may also benefit from SAMP connectivity through plugins. Beware that applications do not accept all SAMP messages, in particular not all data types (e.g., TOPCAT will only receive tables).
 
@@ -306,12 +329,12 @@ SAMP is commonly used to send data from the VESPA portal to VO tools, and betwee
 
 Although all VO applications include a SAMP hub, these are not equivalent: some only implement a subset of the protocol. Standard VO applications display the icons of applications connected to the hub. If an expected application is not visible here, check that your application is actually connected to the SAMP hub (e.g., in Aladin, SPLAT-VO or TOPCAT, this is under the Interop menu). Starting TOPCAT usually helps minimise such issues. 
 
-### 5.1- SAMP from the VESPA portal
+### 6.1- SAMP from the VESPA portal
 
 If no application supporting the data type you want to send is open, the portal will propose to launch a java webstart.
 If this is continually proposed even when the supporting application is running, try and deactivate any proxy in your browser - if all else fails, you can still download the data and open it directly in the application.
 
-### 5.2- SAMP in SPLAT-VO
+### 6.2- SAMP in SPLAT-VO
 
 SPLAT-VO has a particularity regarding the SAMP setup. By default SPLAT expects to receive VOTables similar to ObsCore or EPN-TAP tables, i.e. tables describing many spectra with links to the spectral data. Such messages will open a window to browse the table and select data of interest, then extract the spectra linked under access_url —&nbsp;this is what happens when you `Send metadata as table` from the VESPA portal.
 
@@ -320,7 +343,7 @@ If you want to send spectra directly in VOTable from other applications, you fir
 You have to uncheck this box to revert to the default functioning (i.e., to interpret correctly EPNCore tables received via SAMP).
 
 
-<!-- ## 5- Further topics? -->
+
 
 
 ## Links

@@ -44,7 +44,7 @@ TOPCAT
 Aladin
 APERICubes
 
-## 1- The vvex service and its data
+## 1- The VVEx service and its data
 
 The `vvex` service gives access to imaging spectroscopy data from the VIRTIS instrument on the ESA Venus-Express mission. VIRTIS-M (with two mapping channels, in the visible and NIR ranges) is an imaging spectrometer operating in push broom mode: a set of spectra is acquired at each time step, the second spatial dimension is acquired through time. VIRTIS-H (the HR channel, NIR only) is an échelle spectrometer operating in whisk broom mode (one spectrum per time step). Both channels provide a spectral cube for each observation session — a 1D or 2D image with one spectral dimension, where every pixel carries a spectrum. Each spectral cube is associated with a geometry file, another cube providing computed coordinates, footprints, illumination angles, local time, etc. The EPN-TAP service is described here: [https://sites-lira.obspm.fr/data-services/virtis-venus-express-archive/](https://sites-lira.obspm.fr/data-services/virtis-venus-express-archive/)
 
@@ -54,7 +54,7 @@ This tutorial exploits the datacube structure: we will use the spatial metadata 
 
 Some metadata facts on this service:
 
-- c1/c2 coordinates provide longitude and latitude of the FOV projected at the top of the cloud layer (at 60 km), with min and max values (bounding box for cubes). Because of the large opacity of Venus atmosphere, this corresponds to the projection at the surface in good approximation.
+- c1/c2 coordinates provide longitude and latitude of the FOV projected at the top of the cloud layer (at 60 km), with min and max values (bounding box for cubes). The opacity of the Venus atmosphere is such that the radiation originates near the cloud top. Lines of sight being nearly vertical, the projected position at 60 km is a good approximation of the emission region, down to the ground.
 - the `coverage` column provides MOC footprints — which is much more precise than the `c1min/c1max` bounding box. Footprints include only spectra intercepting the cloud layer and are provided on top of this layer (i.e., pixels pointing above the clouds are not included in the footprints); beware that these MOC are limited in resolution and may look discontinuous in some cases, in particular for H sessions.
 - Both coordinates and coverages correspond to the part of a session intercepting the cloud layer. Sessions intended to study the upper atmosphere or other bodies (about 5%) are entirely located in the sky and have NULL coordinates and no coverage.
 - RA / Dec coordinates are provided to document pointing in inertial mode (set to -999.99 otherwise)
