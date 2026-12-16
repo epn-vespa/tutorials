@@ -151,3 +151,17 @@ These videos originate from the FP7 Europlanet-RI programme (2009–2012). Some 
 * [Using QGIS plugin to obtain vector data from VO and place into QGIS](https://github.com/epn-vespa/tutorials/blob/master/surfaces/vo_qgis_plugin/vo-qgis-plugin.md)
 
 These two tutorials are based on the deprecated CRISM service at Constructor University. They still provide indications about sending VO data to the QGIS application (with dedicated plugin).
+
+---
+
+# Citing VESPA
+
+If your research benefits from the use of VESPA, we would appreciate if you could include the following acknowledgement and reference in your publication:
+
+> "This research has made use of the VESPA portal and services (https://vespa.obspm.fr) funded by the European Union's Horizon 2020 research and innovation programme under grant agreement No 871149."
+
+> Erard, S., Cecconi, B., Le Sidaner, P., et al., 2018. VESPA: A community-driven Virtual Observatory in Planetary Science. Planetary and Space Science 150, 65. doi:[10.1016/j.pss.2017.05.013](https://doi.org/10.1016/j.pss.2017.05.013)
+
+Please also acknowledge the original data providers and archives (e.g. ESA/PSA, NASA/PDS), as indicated on the service pages
+
+Metadata produced by VESPA are distributed under the Etalab Open License 2.0 (compatible with CC-BY 2.0); the data themselves remain under the terms of their original providers and archives.

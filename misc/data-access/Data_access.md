@@ -364,3 +364,9 @@ General VO tutorials (stellar and extragalactic data, VO tools, Simbad, CDS serv
 are listed on the VESPA web site [tutorials page](http://www.europlanet-vespa.eu/tutos.shtml)
 
 Other more specialized tools are available to support Solar System data. Some non-VO tools can exchange data via SAMP thanks to VO plugins. VO-compliant web services can also be included in access workflows.
+
+
+### Heading to a publication? 
+
+See Citing VESPA in the repository README
+
