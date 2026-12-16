@@ -154,7 +154,7 @@ These two tutorials are based on the deprecated CRISM service at Constructor Uni
 
 ---
 
-# Citing VESPA
+## Citing VESPA
 
 If your research benefits from the use of VESPA, we would appreciate if you could include the following acknowledgement and reference in your publication:
 
