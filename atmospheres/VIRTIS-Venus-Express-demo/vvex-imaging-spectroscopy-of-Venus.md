@@ -228,6 +228,6 @@ See the `Data access in the VO` tutorial for further examples.
 - [ADQL queries on EPN-TAP services](https://github.com/epn-vespa/tutorials/blob/master/misc/ADQL/ADQL-for-EPN-TAP.md) — query patterns, MOC footprints, vocabularies
 - [Data access in the VO](https://github.com/epn-vespa/tutorials/blob/master/misc/data-access/Data_access.md) — general EPN-TAP data access workflows
 - [Using TOPCAT as an EPN-TAP client](https://github.com/epn-vespa/tutorials/blob/master/misc/Tuto_Topcat_generic/TOPCAT_client_Titan.md) — the Titan atmospheric profiles walkthrough, similar TOPCAT techniques
-- The [VESPA portal](https://vespa.obspm.fr) and the original demo (old version, kept as reference)
+- The [VESPA portal](https://vespa.obspm.fr) and a [1-slide demo](https://github.com/epn-vespa/tutorials/blob/master/misc/vespa-portal/VESPA_access.pdf)
 - Support: [support.vespa @ obspm.fr](mailto:support.vespa@obspm.fr)
 

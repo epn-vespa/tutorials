@@ -12,9 +12,10 @@ This tutorial shows how to write robust queries against EPN-TAP services, avoidi
 
 ### Change log
 
-| Version | Author   | Date      |
+| Version | Author   | Note      |
 | ------- | -------- | --------- |
 | 1.0     | S. Erard | 4/12/2026 |
+| 1.1     | S. Erard | 16/12/2026 |
 
 ### Requirements and dependencies
 
@@ -241,7 +242,7 @@ Some services expose complex spatial footprints in two possible formats: `s_regi
 
 The ADQL geometric functions (`POINT`, `CIRCLE`, `CONTAINS`, `INTERSECTS`...) apply to contours. They have been originally designed for celestial footprints and their use can be difficult on planetary targets (e.g., issues can occur at the poles, or with very large footprints of orbital images).
 
-MOC usage is more robust and faster in python (use MOCpy and MOCset libraries). In ADQL context, the same geometric functions can be used on MOC (at least on recent DaCHS servers), for instance (Fig. 1):
+MOC usage is more robust and faster in python (MOCpy library; use MOC-set for writing). In ADQL context, the same geometric functions can be used on MOC (at least on recent DaCHS servers), for instance (Fig. 1):
 
 ```
 SELECT TOP 10 * FROM vvex.epn_core 
@@ -360,4 +361,5 @@ Direct ADQL in TOPCAT, TAPHandle or python, gives finer control: on the returned
 - **A complete worked example**: [TOPCAT as an EPN-TAP client - Titan profiles](https://github.com/epn-vespa/tutorials/blob/master/misc/Tuto_Topcat_generic/TOPCAT_client_Titan.md) — from query to interactive plots
 - **Cross-matching services**: [TNO_spectroscopy](https://github.com/epn-vespa/tutorials/blob/master/surfaces/TNO_spect/TNO_spectroscopy.md) — joins, `alt_target_name` and hash lists in practice
 - **Learn ADQL properly**: [A Short Course on ADQL](https://docs.g-vo.org/adql/notes.pdf) (GAVO) — a full course with exercises and solutions, beyond the EPN-TAP specificities
+- **Python MOC libraries** [MOC-set](https://github.com/cds-astro/cds-moc-rust/tree/main/crates/set) and [MOCpy](https://cds-astro.github.io/mocpy/)
 - **References**: [IVOA ADQL 2.1](https://ivoa.net/documents/ADQL) and the [EPNCore 2.0 specification](https://ivoa.net/documents/EPNTAP/)

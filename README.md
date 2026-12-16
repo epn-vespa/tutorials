@@ -83,7 +83,7 @@ The following tutorials illustrate how VESPA and VO tools can be used in various
 
 ## Atmospheres
 
-* [Imaging spectroscopy: walkaround VIRTIS-Venus-Express](https://github.com/epn-vespa/tutorials/blob/master/atmospheres/VIRTIS-Venus-Express-demo/vvex-imaging-spectroscopy-of-Venus.md)
+* [Imaging spectroscopy: walkaround VIRTIS-Venus-Express](https://github.com/epn-vespa/tutorials/blob/master/atmospheres/vvex-imaging-spectroscopy-of-Venus/vvex-imaging-spectroscopy-of-Venus.md)
 * [Comparing vertical profiles in the atmosphere of Mars (SPICAM vs MCD)](https://github.com/epn-vespa/tutorials/blob/master/atmospheres/SPICAM_vs_MCD/profiles_Mars.md)
 * [Matisse used with VIRTIS-VEx](http://www.europlanet-vespa.eu/tutos/MATISSEforVESPAtutorial.pdf)
 
