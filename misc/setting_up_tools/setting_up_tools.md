@@ -94,7 +94,7 @@ In 3D the difference with the celestial sphere is that the planet is observed fr
 
 **• For 2D maps:**
 
-The same settings apply also in this case ("Reflect longitude axis" and no "Sexagesimal).
+The same settings apply also in this case ("Reflect longitude axis", no "Sexagesimal, "Equatorial"").
 
 Two options are available for 2D/flat mapping: car (plate carrée / cylindrical) or Aitoff. The latter is similar to the sinusoidal projection used by NASA in the 90s: all the surface is visible, and it minimises deformations near the poles. Sinusoidal maps were usually centered on (0°,0°).
 
@@ -113,13 +113,15 @@ Two options are available for 2D/flat mapping: car (plate carrée / cylindrical)
 
 The PlanePlot window is still available to produce 2D cylindrical maps, and may provide additional flexibility in some cases. This looks more like a simple plot than the SkyPlot window, but it may be more convenient in particular for atmospheric "maps" (e.g., latitude vs time).
 
-**• For cylindrical maps with central meridian on the left border**
+**• For cylindrical maps with prime meridian on the left border**
 
 (in Axes / Range)
 
 - Set Max X value to 360°
 
-**• To put the central meridian at the center (range = -180 to 180):**
+**• To put the prime meridian at the center (with range = -180 to 180):**
+
+This convention has traditionally been used for the Earth, the Moon, and the Sun.
 
 (in Axes / Range)
 

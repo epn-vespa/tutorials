@@ -329,6 +329,25 @@ If you expect many requests and want to see all results:
 - Check the QUERY_STATUS info in the result VOTable: OVERFLOW means the answer was truncated (this is the server-side signal, complementing the client-side row limits above)
 - On archives with millions of granules (e.g. PSA interface), query metadata in slices (by target, by time range) rather than with one broad `SELECT *`, and add filters on parameters — see the service-specific rules
 
+
+## 12- TAP upload
+
+The TAP protocol provides a mechanism for uploading a local table to a TAP server, allowing it to be used in ADQL queries. This is particularly useful for joining a local table with a remote dataset, for example to retrieve data associated with a list of targets. It avoids downloading a large remote table when only a subset of its rows is needed. This functionality is part of the TAP standard, but servers may not allow it or restrict the maximum upload size (indicated in the Uploads field of TOPCAT's TAP panel, next to Max Rows).
+
+It is easily done from TOPCAT's TAP panel, using `TAP_UPLOAD.t1` in the FROM clause (where t1 is the table reference in TOPCAT). 
+See a worked example in the [TNO spectroscopy tutorial](https://github.com/epn-vespa/tutorials/blob/master/surfaces/TNO_spect/TNO_spectroscopy.md), §4.
+
+
+```
+SELECT *
+FROM remote_service.epn_core AS e
+JOIN TAP_UPLOAD.targets AS t
+ON e.target_name = t.target_name
+```
+
+Or see Examples > Upload in the bottom menu.
+
+
 ## ADQL or the VESPA portal?
 
 The [VESPA portal](https://vespa.obspm.fr) builds the query for you from a graphical search form, translating the selected criteria into an EPN-TAP query — no ADQL to type. The tips of this page still apply (units, optional parameters, interval semantics), but the portal takes care of part of the syntax. 
