@@ -44,6 +44,8 @@ HRSC and OMEGA are respectively the main camera and the imaging spectrometer on 
 
 A very basic 2D search can be performed on the VESPA portal using a bounding box (defined by the c1/c2 parameters with min/max values). However this approximation is usually very inaccurate and falls down completely near the poles. Instead, we'll use the footprints provided in some services.
 
+This is still relatively easy, because EPN-TAP imposes a common coordinate convention for related services — here, the IAU planetocentric coordinate system for Mars, with eastward (E-handed) longitudes.
+
 
 ## Tutorial
 
@@ -102,7 +104,7 @@ You must also rename s_region to s_region_0 for later processing in Aladin.
 
 The bounding boxes in box5 can be displayed in TOPCAT using SkyPlot window, with a polygonal form or a quadrilateral layer (see another tutorial). They provide a reasonably accurate estimate of the session footprints, at least outside the polar areas and after the final, roughly polar, orbit is reached.
 
-> Remember to set E-handed longitudes in TOPCAT (uncheck "Reflect longitude axis in Axes" > Projection)
+> Remember to set E-handed longitudes in TOPCAT (uncheck "Reflect longitude axis"" in Axes > Projection)
 
 <img src="img/img2c.png" width="600">
 
@@ -215,7 +217,7 @@ SELECT TOP 1000 *
 > Note: again, you can proceed more simply in the VESPA portal in Query mode to retrieve all features in a single image, or all images covering a single feature.
 
 
-### 7- To go further
+## To go further
 
 Spatial overlap is usually only the first stage of a scientific cross-match. Depending on the application, temporal, seasonal, illumination, or viewing-geometry constraints may also be required. EPN-TAP provides these parameters in a common framework, allowing spatial matches to be progressively refined.
 
@@ -225,7 +227,10 @@ Spatial overlap is usually only the first stage of a scientific cross-match. Dep
 * When dealing with services located on the same server, the present workflow is still the simplest solution: although selecting a part of the first dataset can be done in the same TAP query as the spatial match, it involves a tricky syntax.
 * This technique can also be used to look for overlaps in a single 2D dataset. 
 
-An alternative solution for spatial cross-matches is provided by the VESPA geoportal. It relies on MOC footprints rather than s_region contours and provides an interactive environment for spatial selections and comparisons. It is however limited to registered EPN-TAP services.
+
+Some services provide MOC footprints rather than s_region contours, and this is often faster and more accurate when computing overlaps.
+
+An alternative solution for spatial cross-matches is provided by the VESPA geoportal. It relies on MOC for all services and provides an interactive environment for spatial selections and comparisons. It is however limited to registered EPN-TAP services.
 
 
 ## Links

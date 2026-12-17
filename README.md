@@ -115,7 +115,6 @@ The following tutorials illustrate how VESPA and VO tools can be used in various
 
 ## Exoplanets
 
-* [Exploring Exoplanets](https://github.com/epn-vespa/tutorials/blob/master/exoplanets/README.md)
 * [Plotting exoplanets with TOPCAT and Aladin — simple plots](http://www.europlanet-vespa.eu/tutos/vo_description_basic.pdf)
 * [Plotting exoplanets with TOPCAT and Aladin — advanced plots](http://www.europlanet-vespa.eu/tutos/vo_more_advanced.pdf)
 

@@ -304,29 +304,24 @@ print(table["granule_uid", "time_min", "target_name", "access_format"][:5])
 
 This shows the first five rows, with a few useful columns. The spectra are available in VOTable format. Use `table.colnames` to list all columns.
 
-* **Download a spectrum**
+
+* **Read and plot a spectrum**
+
+Check `access_format` first: the file format depends on the service. Table-like files (VOTable, FITS table…) are read directly by Astropy. 
 
 
-```python
+```python 
 from urllib.request import urlretrieve
-
-url = table["access_url"][0]
-urlretrieve(url, url.split("/")[-1])
-```
-
-This downloads the file itself.
-
-* **Read and plot it**
-
-Check `access_format` first: the file format depends on the service. Table-like files (VOTable, FITS table…) are read directly by Astropy:
-
-
-```python
 import matplotlib.pyplot as plt
 from astropy.table import Table
 
-spectrum = Table.read(url)                # read it in memory
-print(spectrum.colnames)                  # column names depend on the service and are not standardized
+url = table["access_url"][0]
+filename, _ = urlretrieve(url)	# This downloads the file itself
+spectrum = Table.read(filename)
+
+	# Alternative: read it in memory only
+	# spectrum = Table.read(url)
+print(spectrum.colnames)             # Column names in data files depend on the service and are not standardized.
 
 
 x_name, y_name = spectrum.colnames[0], spectrum.colnames[1]  # assume this file structure

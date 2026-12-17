@@ -203,7 +203,7 @@ AladinLite has functionalities similar to Aladin but is a different software, wi
 
 For the planetary context (e.g., in the VESPA geoportal):
  
-- The coordinate system defaults to ICRS. Although no specific planetary system is currently implemented in AladinLite, you want to set the grid to ICRSd. This will display longitudes as d:m:s (E-handed) instead of h:m:s - similar to the EPNCore standard.
+- The coordinate system defaults to ICRS. Although no specific planetary system is currently implemented in AladinLite, the convenient way is to set the grid to ICRSd. This will display longitudes as d:m:s (E-handed) instead of h:m:s - similar to the EPNCore standard.
 - The Simbad resolver of celestial objects is replaced by a similar functionality connected to the USGS Gazetteer of Planetary Nomenclature —&nbsp;see it here in action: [https://aladin.cds.unistra.fr/AladinLite/planets-explorer/](https://aladin.cds.unistra.fr/AladinLite/planets-explorer/)
 - The Stack menu allows the user to both display new HiPS layers or to save overlays on disk (in particular MOC footprints)
 
