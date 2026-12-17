@@ -71,6 +71,7 @@ As of writing, this returns a list of 6292 objects with names and properties, in
 
 
 > Alternative: Use the analytic TNO definition provided e.g. by Astorb / Lowell Observatory: 
+
 ```
 SELECT * FROM mpc.epn_core WHERE "semi_major_axis" >= 30.0709 
 This yields 5544 objects, TNOs only

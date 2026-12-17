@@ -45,12 +45,12 @@ subsection of the EPN-TAP service 'SPICAM' using TOPCAT.
 ## Introduction
 
 DataLink is a VO standard used both to attach associated data or documents, and to call a service on the server side (e.g., ephemeris, cutout).
-Datalink actually points to an associated table providing various entries, one set of links for each row of the main table. Here we focus on retrieving data files provided this way.
+The datalink\_url column  actually points to an associated table providing various entries, one set of links for each row of the main table. Here we focus on retrieving data files provided this way.
 
 <!-- The first example in this tutorial  -->
 The example in this tutorial shows how to access additional data files provided through datalink. We focus on the SPICAM EPN-TAP service of Martian atmospheric profiles. The main product for each row (under access\_url) is a measurement, it is associated with a series of modelled profiles provided under datalink_url. The simulations correspond to various scenarios in the Mars Climate Database. They have been selected during the design of the service to facilitate interpretation by cross-matching with the models. See [this other tutorial](https://github.com/epn-vespa/tutorials/blob/master/atmospheres/SPICAM_vs_MCD/profiles_Mars.md) for details.
 
-TOPCAT makes it easy to gather such files from a collection of selected rows. It is important to notice that we can only gather datalinks with the same ID at a time.
+TOPCAT makes it easy to gather such files from a collection of selected rows. It is important to notice that we can only gather datalinks with the same ID (e.g., `coldmin`) at a time.
 
 <!-- A second example deals with the HST_planeto service. As in several services sharing telescopic observations, each row provides calls to the Miriade ephemeris service using the current target name and time. These return either a table, a web page, or a configuration image of the target. -->
 
@@ -157,7 +157,7 @@ the epn_core table, click `invoke`.
 
 ### Use the datalink service in bulk
 
-In many circumstances, you want to retrieve many datalinks products simultaneously. This is mostly doable in TOPCAT, which is currently the only desktop tool providing full DataLink support; the alternative is scripted access with pyvo (iter_datalinks() function).
+In many circumstances, you want to retrieve many datalinks products simultaneously. This is mostly doable in TOPCAT, which is at the time of writing the only desktop tool providing full DataLink support; the alternative is scripted access with pyvo (iter_datalinks() function).
 
 To load all VOTables corresponding to ``coldmin`` datalink for the whole
 selection of the epn_core service in TOPCAT:
@@ -175,6 +175,9 @@ All corresponding VOTables will be loaded in TOPCAT
 <img src="./images/media/image15.png" width="500">
 
 *Fig. 12: All the VOTables retrieved in bulk*
+
+
+<!-- Then 2nd example with services, TBD but hst_planeto is a good candidate-->
 
 ## To go further
 

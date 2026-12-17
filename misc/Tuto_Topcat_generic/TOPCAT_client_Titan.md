@@ -99,7 +99,7 @@ Click the Display Table Cells icon (or Views > Table data) to open the table
   - `obs_id` encodes several parameters: e.g. `0N_106E_Ls34_profq_HCN` = 0° latitude, 106° East longitude, solar longitude Ls = 34, abundance profile (`profq`) of HCN. Acquisition date is also encoded for a subset of the data 
   - `species`: the chemical species of the profile (C2H2, C2H4, C2H6, C3H8, C4H2, C6H6, CH3C2H, CO2, HCN, HC3N); empty for the temperature/pressure profiles
   - `measurement_type`: UCDs describing what is measured — `phys.pressure`and `phys.temperature` for T/P profiles, plus `phys.abund` for species abundances (# is a separator)
-  - `c1min/c1max`, `c2min/c2max`: longitude & latitude of the profile foot; `c3min/c3max`: altitude range (from 0 up to ~720 km)
+  - `c1min/c1max`, `c2min/c2max`: longitude & latitude of the profile foot on the ground; `c3min/c3max`: altitude range (from 0 up to ~720 km)
   - `instrument_name` = `Composite Infrared Spectrometer#CIRS` (Cassini)
   - `access_url` + `access_format`: two formats are served — plain text files (`text/plain`) and VOTables (`application/x-votable+xml`, generated on-the-fly by a converter script)
 

@@ -1,4 +1,4 @@
-## Overview of the VESPA portal
+# Overview of the VESPA portal
 
 
 [Summary](#Summary)  
@@ -8,7 +8,7 @@
 [To go further](#To-go-further)  
 [References](#References)  
 
-## Change log
+### Change log
 
 | Version       | Author        | Notes  |
 | ------------- |:-------------:| -----: |
@@ -70,14 +70,17 @@ The left area displays a form that allows the user to build their query. This in
 
 
 ### Sending a query
+
 To send the query, click the blue "*Submit*" button at the bottom of the column.
 
 ### ADQL queries
+
 The field panels only contain the main EPN-TAP parameters. When clicking "**ADQL query**" the parameter form is replaced by a free text field where advanced users can write a query directly in ADQL language. This mode only addresses the WHERE clause of the ADQL query.
 
 This mode allows for powerful searches, e.g. using the footprint provided in the s_region parameter:
 ```
   INTERSECTS(s_region, POLYGON('UNKNOWNFrame', 150, 0, 150, 5, 190, 5, 190, 0))=1
+  or 
   CONTAINS(s_region, POLYGON('UNKNOWNFrame', 150, 0, 150, 5, 190, 5, 190, 0))=1
 ```
 

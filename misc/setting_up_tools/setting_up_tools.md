@@ -96,7 +96,7 @@ In 3D the difference with the celestial sphere is that the planet is observed fr
 
 The same settings apply also in this case ("Reflect longitude axis", no "Sexagesimal, "Equatorial"").
 
-Two options are available for 2D/flat mapping: car (plate carrée / cylindrical) or Aitoff. The latter is similar to the sinusoidal projection used by NASA in the 90s: all the surface is visible, and it minimises deformations near the poles. Sinusoidal maps were usually centered on (0°,0°).
+Two options are available for 2D/flat mapping: car (plate carrée / cylindrical) or Aitoff. The latter provides a full-surface view and minimises deformations near the poles, like the sinusoidal maps commonly used by NASA in the 90s. It is however a different projection which does not preserve areas. Sinusoidal maps were usually centered on (0°,0°).
 
 (in Axes / Projection)
 
@@ -163,7 +163,7 @@ Aladin uses HiPS as basemaps - they are multiresolution maps which can be zoomed
 Concerning projections:
 
 - Set Projection to Spheric (which is actually: orthographic), Cartesian (actually: cylindrical), or Mercator for most planetary applications.
-- Mollweide and Aitoff both provide a complete view of the surface similar to the historical NASA sinusoidal maps. They produce less deformation at high latitudes than cylindrical or Mercator. In addition Mollweide preserves areas while Aitoff does not. It is therefore preferred for surface studies. 
+- Mollweide and Aitoff both provide a complete view of the surface similar to the historical NASA sinusoidal maps. They produce less deformation at high latitudes than cylindrical or Mercator. In addition Mollweide preserves areas while Aitoff does not. It is therefore often preferred for surface studies. 
 - Unlike in TOPCAT, the coordinate frame can be moved and rotated (except in Cartesian projection) – but maintaining the view centered on (0°,0°) with the poles at top and bottom conforms to the planetary standard.
 - Other projections are available in Aladin, including Tangential (gnomonic), Zenital (zenithal equidistant family), or Stereographic. These may be relevant for solar disk observations or narrow fields of view. 
 
@@ -333,7 +333,7 @@ SAMP is a VO protocol to share information between applications on your machine,
 
 SAMP is commonly used to send data from the VESPA portal to VO tools, and between VO tools. It also maintains windows synchronized among VO applications. Upon the first call, the application must be registered manually with the hub —&nbsp;a dialogue will open to authorize this.
 
-Although all VO applications include a SAMP hub, these are not equivalent: some only implement a subset of the protocol. Standard VO applications display the icons of applications connected to the hub. If an expected application is not visible here, check that your application is actually connected to the SAMP hub (e.g., in Aladin, SPLAT-VO or TOPCAT, this is under the Interop menu). Starting TOPCAT usually helps minimise such issues. 
+Many VO applications provide a built-in SAMP hub, but their implementations are not necessarily equivalent: some support only a subset of the protocol. Standard VO applications display the icons of applications connected to the hub. If an expected application is not visible here, check that your application is actually connected to the SAMP hub (e.g., in Aladin, SPLAT-VO or TOPCAT, this is under the Interop menu). Starting TOPCAT usually helps minimise such issues. 
 
 ### 6.1- SAMP from the VESPA portal
 

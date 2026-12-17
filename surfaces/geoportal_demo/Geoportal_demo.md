@@ -92,7 +92,7 @@ You can also display a small area around the feature of interest, which helps vi
 
 - Select and check Display HiPS cutouts
 
-- Set RA = C1min, Dec = C2min, Field of View = 3 deg
+- Set RA = C1min, Dec = C2min, Field of View = 3 deg (this function assumes celestial coordinates, but also works in body-fixed frames)
 
 - Select HiPS Survey = your preferred Mars HiPS (in Other > mars)
 

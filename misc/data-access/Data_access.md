@@ -148,7 +148,7 @@ After a few seconds, the result table should be added in the table list (main wi
 
 - In the main window select this table and go to the Menu: Views / Activate actions
 
-- Click and select Plot table with Table location = access_url & Plot Type = Plane 
+- In the new window, click and select Action = Plot table with Table location = access_url & Plot Type = Plane 
 
 - Click Invoke now…  The current spectrum should display in a plot window and load in the table list
 
@@ -172,7 +172,7 @@ In the main panel, Click VO / EPN-TAP Query
 
 - Send a TAP query to the service of interest (here using the M4ast service —&nbsp; granule_gid is used to select the VOTable format, #tablename# is CASSIS placeholder):
 
-`SELECT TOP 100 * FROM #tablename# WHERE target_name LIKE '%Vesta' AND dataproduct_type LIKE '%sp%' and granule_gid = 'formatted'`
+`SELECT TOP 100 * FROM #tablename# WHERE target_name LIKE '%Vesta%' AND dataproduct_type = 'sp' and granule_gid = 'formatted'`
 
 - Select spectra of interest and click Display all (Fig 5)
 
@@ -267,7 +267,7 @@ Type your query, either with the graphic query builder (Select What / Where / Po
 
 *Figure 8. TAPhandle: query and result table.*
 
-TAPHandle has similarities with the VESPA portal, but is a more generic interface to the Virtual Observatory infrastructure. It supports the full TAP protocol and can access any TAP-compliant service. In contrast, the VESPA portal is specifically designed for Solar System data and provides dedicated support for EPN-TAP services.
+TAPHandle has similarities with the VESPA portal, but is a more generic interface to the Virtual Observatory infrastructure. It supports any TAP-compliant service, not only EPN-TAP ones. In contrast, the VESPA portal is specifically designed for Solar System data and provides dedicated support for EPN-TAP services.
 
 ### 7- python / pyvo
 

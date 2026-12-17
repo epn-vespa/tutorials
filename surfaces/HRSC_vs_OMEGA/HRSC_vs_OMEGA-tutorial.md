@@ -86,18 +86,23 @@ name: box5
 expression:
 "POLYGON UNKNOWNFrame "+join(array(C1min, C2min, C1min, C2max, C1max, C2max, C1max, C2min), " ")
 ```
+
 * Add another column with:
+
 ```
 name: box6
 expression: 
 "POLYGON("+join(array(C1min, C2min, C1min, C2max, C1max, C2max, C1max, C2min), ",")+")"
 ```
+
 * You also need to edit the column definition. Click the icon Display column metadata. Search for box5, type in the field xtype of this parameter: adql:REGION (and validate by pressing ENTER!) - this step is required for TAP.
 You must also rename s_region to s_region_0 for later processing in Aladin.
 
 * The box5 column will be used for a mass query with TAP; box6 for copy/paste in individual queries.
 
 The bounding boxes in box5 can be displayed in TOPCAT using SkyPlot window, with a polygonal form or a quadrilateral layer (see another tutorial). They provide a reasonably accurate estimate of the session footprints, at least outside the polar areas and after the final, roughly polar, orbit is reached.
+
+> Remember to set E-handed longitudes in TOPCAT (uncheck "Reflect longitude axis in Axes" > Projection)
 
 <img src="img/img2c.png" width="600">
 
