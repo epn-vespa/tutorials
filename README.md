@@ -155,6 +155,8 @@ These two tutorials are based on the deprecated CRISM service at Constructor Uni
 
 ## Citing VESPA
 
+This corpus is archived on Zenodo: concept DOI: concept DOI: [10.5281/zenodo.25451860](https://doi.org/10.5281/zenodo.25451860)
+
 If your research benefits from the use of VESPA, we would appreciate if you could include the following acknowledgement and reference in your publication:
 
 > "This research has made use of the VESPA portal and services (https://vespa.obspm.fr) funded by the European Union's Horizon 2020 research and innovation programme under grant agreement No 871149."
