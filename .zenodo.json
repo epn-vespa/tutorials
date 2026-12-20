@@ -8,6 +8,6 @@
   "keywords": ["VESPA", "EPN-TAP", "planetary science", "virtual observatory", "tutorials"],
   "communities": [ 
 	  { "identifier": "europlanet-vespa" }, 
-	  {europlanet}
+	  { "identifier": "europlanet" }
   ]
 }
