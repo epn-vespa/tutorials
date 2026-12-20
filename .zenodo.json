@@ -3,8 +3,11 @@
   "description": "Tutorials for accessing and using planetary science data through the VESPA / EPN-TAP infrastructure.",
   "license": "CC-BY-4.0",
   "creators": [
-    { "name": "Erard, S.", "orcid": "0000-XXXX-XXXX-XXXX" }
+    { "name": "Erard, S.", "orcid": "0000-0002-9099-8366" }
   ],
   "keywords": ["VESPA", "EPN-TAP", "planetary science", "virtual observatory", "tutorials"],
-  "communities": [ { "identifier": "europlanet-vespa" } ]
+  "communities": [ 
+	  { "identifier": "europlanet-vespa" }, 
+	  {europlanet}
+  ]
 }
