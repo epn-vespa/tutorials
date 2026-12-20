@@ -111,7 +111,7 @@ Two options are available for 2D/flat mapping: car (plate carrée / cylindrical)
 
 #### Standard settings for planetary maps in TOPCAT PlanePlot (cylindrical)
 
-The PlanePlot window is still available to produce 2D cylindrical maps, and may provide additional flexibility in some cases. This looks more like a simple plot than the SkyPlot window, but it may be more convenient in particular for atmospheric "maps" (e.g., latitude vs time).
+The PlanePlot window is still available to produce 2D cylindrical maps, and may provide additional flexibility in some cases. This looks more like a simple plot than the SkyPlot window, but it may be more convenient in particular for dynamical "maps" (e.g., latitude vs time; see also Time Plot in this case).
 
 **• For cylindrical maps with prime meridian on the left border**
 
